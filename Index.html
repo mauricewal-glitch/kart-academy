@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KartAcademy — Regels, Vlaggen, Ideale Lijn & Tips</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .racing-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #ef4444,
+        #ef4444 10px,
+        #ffffff 10px,
+        #ffffff 20px
+      );
+    }
+
+    .checkered-bg {
+      background-image:
+        linear-gradient(45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(-45deg, #1e293b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1e293b 75%),
+        linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    .tab-active {
+      background-color: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.39);
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: #475569;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.4); opacity: 0; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Racing Accent -->
+  <div class="h-1.5 w-full racing-stripe"></div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center shadow-lg shadow-red-600/30 font-extrabold text-white text-xl">
+          K
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+            KartAcademy
+            <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-red-400 border border-slate-700">Gids</span>
+          </h1>
+          <p class="text-xs text-slate-400">Vlaggen, Ideale Lijn, Basisregels & Rijtechniek</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800" role="tablist">
+        <button onclick="switchTab('vlaggen')" id="tab-vlaggen" class="tab-btn tab-active px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+          <span>🏁</span> Vlaggen & Regels
+        </button>
+        <button onclick="switchTab('lijn')" id="tab-lijn" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span>🛣️</span> Ideale Lijn
+        </button>
+        <button onclick="switchTab('beginners')" id="tab-beginners" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span>🟢</span> Beginners
+        </button>
+        <button onclick="switchTab('gevorderden')" id="tab-gevorderden" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-2">
+          <span>🔥</span> Gevorderden
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+
+    <!-- ========================================== -->
+    <!-- SECTIE 1: VLAGGEN & BASISREGELS            -->
+    <!-- ========================================== -->
+    <section id="sec-vlaggen" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-red-400">Veiligheid & Baancommissarissen</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1">Officiële Kartvlaggen</h2>
+          <p class="text-slate-400 mt-1 max-w-2xl">
+            Op een kartbaan hoor je door het motorgeluid en je helm niemand roepen. Vlaggen en lichtpanelen zijn de enige manier waarop de wedstrijdleiding met jou communiceert.
+          </p>
+        </div>
+        <button onclick="openQuizModal()" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-sm transition flex items-center gap-2 self-start md:self-auto shadow-lg shadow-amber-500/20">
+          <span>⚡</span> Test je vlaggenkennis (Quiz)
+        </button>
+      </div>
+
+      <!-- Filter knoppen vlaggen -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterFlags('all')" class="flag-filter active bg-slate-800 text-white border border-slate-600 px-3 py-1.5 rounded-lg text-xs font-semibold">Alle vlaggen (10)</button>
+        <button onclick="filterFlags('gevaar')" class="flag-filter bg-slate-900 text-slate-400 border border-slate-800 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Gevaar & Neutralisatie</button>
+        <button onclick="filterFlags('rijder')" class="flag-filter bg-slate-900 text-slate-400 border border-slate-800 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Persoonlijke Waarschuwingen</button>
+        <button onclick="filterFlags('sessie')" class="flag-filter bg-slate-900 text-slate-400 border border-slate-800 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Start, Einde & Inhalen</button>
+      </div>
+
+      <!-- Grid van vlaggen -->
+      <div id="flags-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Gevuld via JS -->
+      </div>
+
+      <!-- Basisregels op de baan -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 mt-8">
+        <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          <span>⚖️</span> 5 Gouden Basisregels op de Kartbaan
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl">
+            <div class="text-red-400 font-bold text-sm mb-1">1. Karten is géén botsauto's</div>
+            <p class="text-slate-400 text-sm">Opzettelijk beuken, afsnijden of iemand van de baan drukken levert direct een zwarte vlag (diskwalificatie) op.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl">
+            <div class="text-red-400 font-bold text-sm mb-1">2. Nooit uitstappen op de baan</div>
+            <p class="text-slate-400 text-sm">Sta je stil of zit je vast in de bandenstapel? Blijf in je kart zitten, steek één hand recht omhoog en wacht op een baancommissaris.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl">
+            <div class="text-red-400 font-bold text-sm mb-1">3. Eén keer van lijn wisselen</div>
+            <p class="text-slate-400 text-sm">Bij verdedigen op een recht stuk mag je slechts één keer je lijn kiezen. Slingeren ("weaven") om een achterligger te blokkeren is verboden.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl">
+            <div class="text-red-400 font-bold text-sm mb-1">4. Pitstraat = Stapvoets</div>
+            <p class="text-slate-400 text-sm">Bij het inrijden van de pitstraat steek je je hand op om achterliggers te waarschuwen en verlaag je direct je snelheid.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl">
+            <div class="text-red-400 font-bold text-sm mb-1">5. Kleding & Helm</div>
+            <p class="text-slate-400 text-sm">Dichte schoenen zijn verplicht, losse sjaals of capuchons zijn verboden en lang haar moet altijd onder de helm/helmmuts.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl">
+            <div class="text-red-400 font-bold text-sm mb-1">6. Ruimte laten naast elkaar</div>
+            <p class="text-slate-400 text-sm">Zit een kart bij het insturen met zijn voorwielen naast jouw zijpod? Dan heeft hij recht op ruimte aan de binnenkant.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTIE 2: DE IDEALE LIJN (INTERACTIEF)      -->
+    <!-- ========================================== -->
+    <section id="sec-lijn" class="hidden space-y-8">
+      <div class="border-b border-slate-800 pb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Baaninzicht & Snelheid</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">De Ideale Lijn Begrijpen</h2>
+        <p class="text-slate-400 mt-1 max-w-2xl">
+          De ideale lijn is de route door een bocht waarmee je de grootste bochtstraal maakt. Hoe groter de straal, hoe minder je hoeft te sturen en hoe hoger je snelheid blijft.
+        </p>
+      </div>
+
+      <!-- Interactieve Bocht Visualizer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        
+        <!-- SVG Canvas links -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex gap-2">
+              <button onclick="setTrackMode('dry')" id="btn-mode-dry" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition">
+                ☀️ Ideale Lijn (Droog)
+              </button>
+              <button onclick="setTrackMode('wet')" id="btn-mode-wet" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">
+                🌧️ Regenlijn (Nat)
+              </button>
+            </div>
+            <span id="track-mode-badge" class="text-xs font-mono-code text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-1 rounded">
+              BUITEN → BINNEN → BUITEN
+            </span>
+          </div>
+
+          <div class="relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden flex-1 min-h-[320px] flex items-center justify-center p-2">
+            <svg viewBox="0 0 600 400" class="w-full h-full max-h-[380px] select-none">
+              <!-- Gras / Uitloop -->
+              <rect width="600" height="400" fill="#0b1322" />
+              
+              <!-- Grid lijnen subtiel -->
+              <g stroke="#1e293b" stroke-width="0.5" opacity="0.5">
+                <line x1="0" y1="100" x2="600" y2="100" />
+                <line x1="0" y1="200" x2="600" y2="200" />
+                <line x1="0" y1="300" x2="600" y2="300" />
+                <line x1="150" y1="0" x2="150" y2="400" />
+                <line x1="300" y1="0" x2="300" y2="400" />
+                <line x1="450" y1="0" x2="450" y2="400" />
+              </g>
+
+              <!-- Asfalt Baan (U-bocht / Haarspeld) -->
+              <path d="M 70 340 L 70 150 C 70 50, 480 50, 480 150 L 480 340"
+                    fill="none" stroke="#334155" stroke-width="115" stroke-linecap="butt" />
+              <path d="M 70 340 L 70 150 C 70 50, 480 50, 480 150 L 480 340"
+                    fill="none" stroke="#1e293b" stroke-width="107" stroke-linecap="butt" />
+
+              <!-- Rubber spoor (gripzone in droog, glad in regen) -->
+              <path d="M 35 340 L 35 150 C 35 75, 275 95, 275 102 C 275 95, 515 75, 515 150 L 515 340"
+                    fill="none" stroke="#0f172a" stroke-width="26" opacity="0.65" />
+
+              <!-- Kerbstones (Rood/Wit) -->
+              <!-- Buitenkerb insturen links -->
+              <path d="M 14 290 L 14 190" stroke="#ef4444" stroke-width="6" stroke-dasharray="10,10" />
+              <path d="M 14 290 L 14 190" stroke="#ffffff" stroke-width="6" stroke-dasharray="10,10" stroke-dashoffset="10" />
+              
+              <!-- Binnenkerb Apex boven -->
+              <path d="M 210 155 C 245 145, 305 145, 340 155" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="10,10" />
+              <path d="M 210 155 C 245 145, 305 145, 340 155" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="10,10" stroke-dashoffset="10" />
+
+              <!-- Buitenkerb uitkomen rechts -->
+              <path d="M 536 190 L 536 310" stroke="#ef4444" stroke-width="6" stroke-dasharray="10,10" />
+              <path d="M 536 190 L 536 310" stroke="#ffffff" stroke-width="6" stroke-dasharray="10,10" stroke-dashoffset="10" />
+
+              <!-- Rijrichting pijlen op asfalt -->
+              <text x="70" y="325" fill="#64748b" font-size="14" font-weight="bold" text-anchor="middle">▲</text>
+              <text x="480" y="325" fill="#64748b" font-size="14" font-weight="bold" text-anchor="middle">▼</text>
+
+              <!-- DROGE IDEALE LIJN -->
+              <g id="svg-dry-line">
+                <!-- Remzone highlight -->
+                <path d="M 35 310 L 35 215" fill="none" stroke="#ef4444" stroke-width="8" opacity="0.45" stroke-linecap="round" />
+                <!-- Lijn -->
+                <path d="M 35 340 L 35 210 C 35 120, 195 102, 275 102 C 355 102, 515 120, 515 220 L 515 340"
+                      fill="none" stroke="#10b981" stroke-width="4.5" stroke-dasharray="8,4" />
+              </g>
+
+              <!-- REGENLIJN (verborgen standaard) -->
+              <g id="svg-wet-line" class="hidden">
+                <path d="M 95 340 L 95 175 C 95 65, 455 65, 455 175 L 455 340"
+                      fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-dasharray="8,4" />
+                <text x="275" y="42" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">
+                  Buitenom blijven: vermijd glad rubber op de normale apex!
+                </text>
+              </g>
+
+              <!-- Interactieve Punten (1 t/m 4) -->
+              <!-- Punt 1: Aanremmen -->
+              <g onclick="selectPhase(1)" class="cursor-pointer">
+                <circle cx="35" cy="255" r="16" fill="#ef4444" opacity="0.3" class="animate-pulse-ring" />
+                <circle id="pt-1" cx="35" cy="255" r="12" fill="#ef4444" stroke="#ffffff" stroke-width="2" />
+                <text x="35" y="259" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+              </g>
+
+              <!-- Punt 2: Insturen -->
+              <g onclick="selectPhase(2)" class="cursor-pointer">
+                <circle id="pt-2" cx="46" cy="185" r="12" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+                <text x="46" y="189" fill="#090d16" font-size="11" font-weight="bold" text-anchor="middle">2</text>
+              </g>
+
+              <!-- Punt 3: Apex -->
+              <g onclick="selectPhase(3)" class="cursor-pointer">
+                <circle id="pt-3" cx="275" cy="102" r="12" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+                <text x="275" y="106" fill="#090d16" font-size="11" font-weight="bold" text-anchor="middle">3</text>
+              </g>
+
+              <!-- Punt 4: Uitkomen -->
+              <g onclick="selectPhase(4)" class="cursor-pointer">
+                <circle id="pt-4" cx="515" cy="235" r="12" fill="#3b82f6" stroke="#ffffff" stroke-width="2" />
+                <text x="515" y="239" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">4</text>
+              </g>
+            </svg>
+          </div>
+          <p class="text-xs text-slate-500 mt-2 text-center">Klik op de genummerde punten (1–4) in de tekening of kies een stap hiernaast.</p>
+        </div>
+
+        <!-- Uitleg rechts -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">De 4 Fases van een Bocht</span>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button onclick="selectPhase(1)" id="phase-btn-1" class="phase-btn py-2 px-2 rounded-lg text-xs font-bold bg-red-600 text-white">1. Remmen</button>
+              <button onclick="selectPhase(2)" id="phase-btn-2" class="phase-btn py-2 px-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">2. Insturen</button>
+              <button onclick="selectPhase(3)" id="phase-btn-3" class="phase-btn py-2 px-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">3. Apex</button>
+              <button onclick="selectPhase(4)" id="phase-btn-4" class="phase-btn py-2 px-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">4. Uitkomen</button>
+            </div>
+          </div>
+
+          <div id="phase-detail-box" class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex-1 flex flex-col justify-center">
+            <!-- Dynamisch ingevuld -->
+          </div>
+
+          <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4">
+            <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">💡 Gouden Regel</div>
+            <p class="text-slate-300 text-sm">
+              <strong>"Slow in, fast out":</strong> Een tiende seconde verliezen bij het aanremmen levert vaak een halve seconde winst op aan het einde van het volgende rechte stuk!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soorten bochten -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+          <div class="text-emerald-400 font-bold text-sm mb-1">Standaard 90°-bocht</div>
+          <h4 class="text-lg font-bold text-white mb-2">Middelste Apex</h4>
+          <p class="text-slate-400 text-sm">Begin helemaal aan de buitenkant, stuur in één vloeiende beweging naar het midden van de binnenkant (apex) en laat de kart naar buiten uitlopen.</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+          <div class="text-amber-400 font-bold text-sm mb-1">Haarspeld vóór lang recht stuk</div>
+          <h4 class="text-lg font-bold text-white mb-2">Late Apex (V-lijn)</h4>
+          <p class="text-slate-400 text-sm">Rijd iets dieper de bocht in voordat je instuurt, raak de binnenkant <em>voorbij</em> het midden van de bocht en ga zo vroeg mogelijk vol op het gas.</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+          <div class="text-sky-400 font-bold text-sm mb-1">S-bocht / Chicane</div>
+          <h4 class="text-lg font-bold text-white mb-2">Offeren voor de tweede bocht</h4>
+          <p class="text-slate-400 text-sm">Laat je na de eerste bocht niet helemaal naar buiten drijven. Positioneer je kart alvast aan de juiste kant voor de tweede bocht, zeker als daarna een recht stuk volgt.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTIE 3: BEGINNERS TIPS                   -->
+    <!-- ========================================== -->
+    <section id="sec-beginners" class="hidden space-y-8">
+      <div class="border-b border-slate-800 pb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Je Eerste Ronden</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Essentiële Tips voor Beginners</h2>
+        <p class="text-slate-400 mt-1 max-w-2xl">
+          Met deze vijf fundamenten rijd je direct veiliger, vloeiender en seconden sneller dan de gemiddelde debutant.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Tip 1 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold">01</span>
+            <h3 class="text-lg font-bold text-white">Kijk ver vooruit, niet naar je voorbumper</h3>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-3">
+            Je handen sturen automatisch naartoe waar je ogen kijken. Kijk je naar de bandenstapel of naar je voorband? Dan rijd je er naartoe.
+          </p>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300">
+            <strong>Oefening:</strong> Kijk bij het aanremmen al naar de <em>apex</em>. Zodra je de apex nadert, kijk je al naar het <em>uitkomen</em> van de bocht.
+          </div>
+        </div>
+
+        <!-- Tip 2 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold">02</span>
+            <h3 class="text-lg font-bold text-white">Nooit tegelijk remmen en gas geven</h3>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-3">
+            Linkervoet op de rem, rechtervoet op het gas. Houd ze strikt gescheiden: laat het gas volledig los voordat je remt, en laat de rem los voordat je weer gas geeft.
+          </p>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300">
+            <strong>Waarom?</strong> Bij vrijwel alle huurkarts grijpt de motorbeveiliging in als je beide pedalen tegelijk indrukt, waardoor je vermogen verliest.
+          </div>
+        </div>
+
+        <!-- Tip 3 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold">03</span>
+            <h3 class="text-lg font-bold text-white">Handen op "Kwart voor drie" (9 & 3 uur)</h3>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-3">
+            Pak het stuur stevig maar ontspannen vast op 9 en 3 uur en pak het tijdens het rijden niet over. Een kart heeft een zeer directe stuuruitslag.
+          </p>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300">
+            <strong>Pro-tip:</strong> <em>Duw</em> het stuur omhoog in plaats van eraan te trekken (bijv. linkerhand omhoog duwen om naar rechts te sturen). Dat geeft meer controle en minder spierpijn.
+          </div>
+        </div>
+
+        <!-- Tip 4 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold">04</span>
+            <h3 class="text-lg font-bold text-white">Driften is spectaculair, maar traag</h3>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-3">
+            Als je banden piepen en de achterkant uitbreekt, verlies je voorwaartse snelheid en toeren. De snelste ronde voelt vaak verrassend rustig en vloeiend aan.
+          </p>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300">
+            <strong>Oplossing:</strong> Rem iets eerder in een rechte lijn en stuur minder abrupt in.
+          </div>
+        </div>
+
+        <!-- Tip 5 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover md:col-span-2">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold">05</span>
+            <h3 class="text-lg font-bold text-white">Zithouding & Koude Banden</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-400">
+            <p>
+              <strong class="text-slate-200">Zithouding:</strong> Zet de stoel en pedalen zo af dat je armen en benen licht gebogen blijven. Gebruik een stoelinzet (foam) als je heen en weer schuift in de kuipstoel — zo voel je veel beter wat de kart doet.
+            </p>
+            <p>
+              <strong class="text-slate-200">Eerste 2 ronden:</strong> Je banden zijn koud en glad. Bouw je snelheid in de eerste twee ronden rustig op en test eerst hoe hard de remmen aangrijpen.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTIE 4: GEVORDERDEN TIPS                 -->
+    <!-- ========================================== -->
+    <section id="sec-gevorderden" class="hidden space-y-8">
+      <div class="border-b border-slate-800 pb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-400">De Laatste Tienden van een Seconde</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Technieken voor Gevorderden</h2>
+        <p class="text-slate-400 mt-1 max-w-2xl">
+          Een kart heeft geen differentieel en geen vering. Om echt snel te zijn, gebruik je gewichtsverplaatsing en chassis-flex in je voordeel.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Gevorderde Tip 1 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-orange-500/15 text-orange-400 border border-orange-500/30">Chassis & Fysica</span>
+            <span class="text-xs text-slate-500 font-mono-code">GEEN DIFFERENTIEEL</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Het binnenste achterwiel ontlasten</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">
+            Omdat beide achterwielen op één starre as zitten, moeten ze even snel draaien. In een scherpe bocht moet het buitenste achterwiel echter een langere weg afleggen dan het binnenste. Zonder lift gaat de kart rechtdoor wringen (onderstuur).
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300 bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <li>• <strong>Remmen voor de bocht:</strong> Drukt de neus omlaag en geeft grip op de voorwielen.</li>
+            <li>• <strong>Lichaamsgewicht:</strong> Leun niet naar binnen zoals op een motor, maar houd je bovenlichaam rechtop of leun licht naar de <em>buitenkant</em> van de bocht. Zo druk je het buitenste achterwiel in het asfalt en komt het binnenste achterwiel los.</li>
+          </ul>
+        </div>
+
+        <!-- Gevorderde Tip 2 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-orange-500/15 text-orange-400 border border-orange-500/30">Remtechniek</span>
+            <span class="text-xs text-slate-500 font-mono-code">TRAIL BRAKING</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Trail Braking (Inremmen)</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">
+            In plaats van al je remwerk vóór het insturen af te ronden, rem je hard in een rechte lijn en laat je het rempedaal <em>geleidelijk</em> opkomen terwijl je al instuurt richting de apex.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300 bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <li>• <strong>Effect:</strong> Je houdt extra druk op de voorbanden tijdens het insturen, waardoor de kart scherper roteert.</li>
+            <li>• <strong>Let op:</strong> Rem je te hard terwijl je stuurt, dan blokkeert de achteras en spin je. Doseer met je enkel, niet met je hele been.</li>
+          </ul>
+        </div>
+
+        <!-- Gevorderde Tip 3 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-orange-500/15 text-orange-400 border border-orange-500/30">Baanbenutting</span>
+            <span class="text-xs text-slate-500 font-mono-code">KERBSTONES</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Kerbstones slim gebruiken</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">
+            Platte kerbstones maken de baan breder en de bocht rechter. Hoge "zaagtand"-kerbs lancering je kart echter omhoog, waardoor je aandrijving en grip verliest.
+          </p>
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-300">
+            <strong>Regel:</strong> Pak vlakke kerbs mee bij het insturen en uitkomen. Vermijd hoge kerbs aan de binnenkant (apex) als ze je achteras laten stuiteren.
+          </div>
+        </div>
+
+        <!-- Gevorderde Tip 4 -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 card-hover">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-orange-500/15 text-orange-400 border border-orange-500/30">Racecraft</span>
+            <span class="text-xs text-slate-500 font-mono-code">INHALEN & TOERENTAL</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Toeren hoog houden & Switchback</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">
+            Een viertakt- of tweetaktkart heeft tijd nodig om op toeren te komen. Als je een bocht te langzaam neemt, val je uit de ideale powerband.
+          </p>
+          <ul class="space-y-2 text-xs text-slate-300 bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <li>• <strong>Switchback-move:</strong> Verdedigt je voorligger de binnenkant? Rem iets eerder, neem een wijde lijn, kruis achter hem langs op de apex en accelereer sneller uit de bocht.</li>
+            <li>• <strong>Slipstream:</strong> Kruip op lange rechte stukken (buiten) dicht achter een voorligger voor minder luchtweerstand.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>KartAcademy — Praktische gids voor op en naast de kartbaan</span>
+      <span>Tip: Volg altijd de specifieke huisregels van jouw kartcentrum.</span>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODAL: VLAGGEN QUIZ                        -->
+  <!-- ========================================== -->
+  <div id="quiz-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🏁</span>
+          <h3 class="text-lg font-bold text-white">Vlaggen Quiz</h3>
+        </div>
+        <button onclick="closeQuizModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <div id="quiz-body">
+        <!-- Gevuld via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // DATA: VLAGGEN
+    // ==========================================
+    const flagsData = [
+      {
+        id: 'groen',
+        name: 'Groene Vlag',
+        category: 'sessie',
+        badge: 'Vrije baan',
+        badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+        visual: `<div class="w-full h-24 rounded-xl bg-emerald-500 shadow-inner flex items-center justify-center"><span class="text-emerald-950 font-black tracking-widest text-xs uppercase opacity-60">GROEN</span></div>`,
+        meaning: 'De baan is vrij. Start van de sessie/race of einde van een gevaarlijke situatie (gele vlag-zone).',
+        action: 'Je mag weer op volle racesnelheid rijden en inhalen.'
+      },
+      {
+        id: 'geel',
+        name: 'Gele Vlag (Enkel)',
+        category: 'gevaar',
+        badge: 'Gevaar & Inhaalverbod',
+        badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
+        visual: `<div class="w-full h-24 rounded-xl bg-yellow-400 shadow-inner flex items-center justify-center"><span class="text-yellow-950 font-black tracking-widest text-xs uppercase opacity-60">GEEL</span></div>`,
+        meaning: 'Er is een gevaarlijke situatie op of langs de baan (bijv. een gespinde kart).',
+        action: 'Direct gas terugnemen, extra opletten en ABSOLUUT NIET INHALEN tot je voorbij het gevaar en een groene vlag/licht bent.'
+      },
+      {
+        id: 'dubbel-geel',
+        name: 'Dubbel Geel',
+        category: 'gevaar',
+        badge: 'Groot gevaar',
+        badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center gap-3 p-3">
+                  <div class="w-16 h-14 rounded-lg bg-yellow-400 shadow"></div>
+                  <div class="w-16 h-14 rounded-lg bg-yellow-400 shadow"></div>
+                 </div>`,
+        meaning: 'De baan is geheel of gedeeltelijk geblokkeerd, of er lopen baancommissarissen op het asfalt.',
+        action: 'Snelheid sterk verlagen, niet inhalen en voorbereid zijn om volledig te stoppen.'
+      },
+      {
+        id: 'rood',
+        name: 'Rode Vlag',
+        category: 'gevaar',
+        badge: 'Sessie gestopt',
+        badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
+        visual: `<div class="w-full h-24 rounded-xl bg-red-600 shadow-inner flex items-center justify-center"><span class="text-white font-black tracking-widest text-xs uppercase opacity-70">ROOD</span></div>`,
+        meaning: 'De heat of race is per direct stilgelegd vanwege een ernstig incident of onveilige baan.',
+        action: 'Direct rustig afremmen, niet inhalen en voorzichtig terugrijden naar de pitstraat (of stoppen waar de baancommissaris aangeeft).'
+      },
+      {
+        id: 'blauw',
+        name: 'Blauwe Vlag',
+        category: 'sessie',
+        badge: 'Snellere kart achter je',
+        badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
+        visual: `<div class="w-full h-24 rounded-xl bg-blue-600 shadow-inner flex items-center justify-center"><span class="text-white font-black tracking-widest text-xs uppercase opacity-70">BLAUW</span></div>`,
+        meaning: 'Een snellere rijder (vaak op een ronde voorsprong) staat op het punt om je te passeren.',
+        action: 'Houd je eigen, voorspelbare lijn aan en laat de snellere rijder veilig voorbij zonder hem te blokkeren. Ga niet plotseling op de rem.'
+      },
+      {
+        id: 'zwart-wit',
+        name: 'Zwart-Wit Diagonaal',
+        category: 'rijder',
+        badge: 'Laatste waarschuwing',
+        badgeColor: 'bg-slate-700 text-slate-200 border-slate-600',
+        visual: `<div class="w-full h-24 rounded-xl overflow-hidden border border-slate-700 relative bg-white">
+                  <div class="absolute inset-0 bg-slate-950" style="clip-path: polygon(0 0, 100% 0, 0 100%);"></div>
+                 </div>`,
+        meaning: 'Getoond met jouw kartnummer: officiële waarschuwing voor onsportief rijgedrag (duwen, afsnijden, baanlimieten overschrijden).',
+        action: 'Pas je rijstijl direct aan; bij een volgende overtreding volgt de zwarte vlag.'
+      },
+      {
+        id: 'zwart',
+        name: 'Zwarte Vlag',
+        category: 'rijder',
+        badge: 'Diskwalificatie',
+        badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-950 border border-slate-700 flex items-center justify-center"><span class="text-slate-400 font-black tracking-widest text-xs uppercase">ZWART</span></div>`,
+        meaning: 'Getoond met jouw kartnummer: je bent uitgesloten van verdere deelname aan deze heat/race.',
+        action: 'Rijd aan het einde van de ronde direct en rustig de pitstraat in en meld je bij de wedstrijdleiding.'
+      },
+      {
+        id: 'meatball',
+        name: 'Zwart met Oranje Stip',
+        category: 'rijder',
+        badge: 'Technisch mankement',
+        badgeColor: 'bg-orange-500/20 text-orange-400 border-orange-500/30',
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-950 border border-slate-700 flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-orange-500 shadow-lg shadow-orange-500/30"></div>
+                 </div>`,
+        meaning: 'De "Meatball-vlag": jouw kart heeft een technisch probleem dat gevaar oplevert (losse bumper, lekkage, loszittend onderdeel).',
+        action: 'Rijd direct naar de pitstraat om het defect te laten verhelpen door een monteur.'
+      },
+      {
+        id: 'geel-rood',
+        name: 'Geel-Rood Gestreept',
+        category: 'gevaar',
+        badge: 'Glad wegdek',
+        badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
+        visual: `<div class="w-full h-24 rounded-xl overflow-hidden flex flex-col">
+                  <div class="flex-1 bg-yellow-400"></div>
+                  <div class="flex-1 bg-red-600"></div>
+                  <div class="flex-1 bg-yellow-400"></div>
+                  <div class="flex-1 bg-red-600"></div>
+                  <div class="flex-1 bg-yellow-400"></div>
+                 </div>`,
+        meaning: 'Verminderde grip op de baan door olie, koelvloeistof, water of zand op het asfalt.',
+        action: 'Wees extra voorzichtig met remmen en insturen in dit baangedeelte.'
+      },
+      {
+        id: 'finish',
+        name: 'Zwart-Wit Geblokt',
+        category: 'sessie',
+        badge: 'Einde heat / race',
+        badgeColor: 'bg-slate-700 text-white border-slate-500',
+        visual: `<div class="w-full h-24 rounded-xl checkered-bg border border-slate-700"></div>`,
+        meaning: 'De heat of race is afgelopen.',
+        action: 'Rijd de uitloopronde op rustig tempo uit, haal niet meer in en rijd veilig de pitstraat binnen.'
+      }
+    ];
+
+    function renderFlags(filter = 'all') {
+      const grid = document.getElementById('flags-grid');
+      const filtered = filter === 'all' ? flagsData : flagsData.filter(f => f.category === filter);
+
+      grid.innerHTML = filtered.map(flag => `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between card-hover">
+          <div>
+            ${flag.visual}
+            <div class="flex items-center justify-between gap-2 mt-4 mb-2">
+              <h3 class="text-lg font-bold text-white">${flag.name}</h3>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${flag.badgeColor}">${flag.badge}</span>
+            </div>
+            <p class="text-slate-400 text-sm mb-3">${flag.meaning}</p>
+          </div>
+          <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-3 text-xs text-slate-300">
+            <span class="text-white font-bold">Wat moet je doen:</span> ${flag.action}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterFlags(category) {
+      document.querySelectorAll('.flag-filter').forEach(btn => {
+        btn.classList.remove('bg-slate-800', 'text-white', 'border-slate-600');
+        btn.classList.add('bg-slate-900', 'text-slate-400', 'border-slate-800');
+      });
+      event.target.classList.remove('bg-slate-900', 'text-slate-400', 'border-slate-800');
+      event.target.classList.add('bg-slate-800', 'text-white', 'border-slate-600');
+      renderFlags(category);
+    }
+
+    // ==========================================
+    // DATA: IDEALE LIJN FASES
+    // ==========================================
+    const phasesData = {
+      1: {
+        title: '1. Rempunt (Buitenkant)',
+        color: 'text-red-400',
+        desc: 'Rijd helemaal aan de buitenkant van de baan om de bocht zo ruim mogelijk te maken. Rem krachtig terwijl je wielen nog recht staan.',
+        tip: 'Kies een vast herkenningspunt langs de baan (bijv. een paaltje of lijn op het asfalt) als rempunt.'
+      },
+      2: {
+        title: '2. Insturen (Turn-in)',
+        color: 'text-amber-400',
+        desc: 'Laat de rem los en stuur met één vloeiende, gecontroleerde beweging richting de binnenkant van de bocht.',
+        tip: 'Niet rukken aan het stuur: een abrupte stuurbeweging laat de voorbanden wegglijden.'
+      },
+      3: {
+        title: '3. De Apex (Binnenkant)',
+        color: 'text-emerald-400',
+        desc: 'Dit is het punt waar je het dichtst langs de binnenste kerbstone scheert. Vanaf hier open je het stuur weer en ga je op het gas.',
+        tip: 'Raak je de apex niet? Dan zat je snelheid bij het insturen waarschijnlijk te hoog.'
+      },
+      4: {
+        title: '4. Uitkomen (Exit naar buiten)',
+        color: 'text-sky-400',
+        desc: 'Terwijl je vol gas geeft, laat je de kart door de middelpuntvliedende kracht natuurlijk uitlopen naar de buitenkant van de baan.',
+        tip: 'Hoe minder je hoeft tegen te sturen bij het uitkomen, hoe sneller je accelereert op het rechte stuk.'
+      }
+    };
+
+    function selectPhase(num) {
+      const data = phasesData[num];
+      document.getElementById('phase-detail-box').innerHTML = `
+        <h4 class="text-lg font-extrabold ${data.color} mb-2">${data.title}</h4>
+        <p class="text-slate-300 text-sm leading-relaxed mb-3">${data.desc}</p>
+        <div class="text-xs text-slate-400 bg-slate-900 border border-slate-800 p-2.5 rounded-lg">
+          <strong class="text-slate-200">Check:</strong> ${data.tip}
+        </div>
+      `;
+
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        btn.className = 'phase-btn py-2 px-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition';
+      });
+      const activeColors = {
+        1: 'bg-red-600 text-white',
+        2: 'bg-amber-500 text-slate-950',
+        3: 'bg-emerald-600 text-white',
+        4: 'bg-blue-600 text-white'
+      };
+      document.getElementById(`phase-btn-${num}`).className = `phase-btn py-2 px-2 rounded-lg text-xs font-bold ${activeColors[num]} transition`;
+    }
+
+    function setTrackMode(mode) {
+      const dryLine = document.getElementById('svg-dry-line');
+      const wetLine = document.getElementById('svg-wet-line');
+      const btnDry = document.getElementById('btn-mode-dry');
+      const btnWet = document.getElementById('btn-mode-wet');
+      const badge = document.getElementById('track-mode-badge');
+
+      if (mode === 'dry') {
+        dryLine.classList.remove('hidden');
+        wetLine.classList.add('hidden');
+        btnDry.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition';
+        btnWet.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition';
+        badge.className = 'text-xs font-mono-code text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-1 rounded';
+        badge.textContent = 'BUITEN → BINNEN → BUITEN';
+      } else {
+        dryLine.classList.add('hidden');
+        wetLine.classList.remove('hidden');
+        btnWet.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white transition';
+        btnDry.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition';
+        badge.className = 'text-xs font-mono-code text-sky-400 bg-sky-950/60 border border-sky-800/60 px-2.5 py-1 rounded';
+        badge.textContent = 'BUITENKANT ZOEKEN (MEER GRIP)';
+      }
+    }
+
+    // ==========================================
+    // TABS NAVIGATIE
+    // ==========================================
+    function switchTab(tabName) {
+      ['vlaggen', 'lijn', 'beginners', 'gevorderden'].forEach(t => {
+        document.getElementById(`sec-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('tab-active');
+        btn.classList.add('text-slate-300');
+      });
+
+      document.getElementById(`sec-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add('tab-active');
+      activeBtn.classList.remove('text-slate-300');
+    }
+
+    // ==========================================
+    // VLAGGEN QUIZ LOGICA
+    // ==========================================
+    const quizQuestions = [
+      {
+        q: 'Je ziet een baancommissaris zwaaien met een GELE vlag. Wat is verplicht?',
+        options: [
+          'Gas loslaten, extra opletten en absoluut niet inhalen',
+          'Direct stoppen langs de kant van de baan',
+          'Alleen inhalen als er genoeg ruimte is'
+        ],
+        correct: 0,
+        explain: 'Bij geel geldt altijd een strikt inhaalverbod en moet je je snelheid verlagen vanwege gevaar.'
+      },
+      {
+        q: 'De baancommissaris toont een ZWARTE vlag met een ORANJE stip en jouw kartnummer. Wat betekent dit?',
+        options: [
+          'Je bent gediskwalificeerd wegens onsportief gedrag',
+          'Je kart heeft een technisch mankement: rijd direct de pitstraat in',
+          'De laatste ronde is ingegaan'
+        ],
+        correct: 1,
+        explain: 'Dit is de "meatball-vlag" voor een technisch probleem (zoals een loshangende bumper).'
+      },
+      {
+        q: 'Je krijgt een BLAUWE vlag te zien. Wat is de veiligste actie?',
+        options: [
+          'Direct hard remmen om ruimte te maken',
+          'Van links naar rechts slingeren zodat de ander kan kiezen',
+          'Je voorspelbare lijn aanhouden en de snellere kart veilig voorbij laten'
+        ],
+        correct: 2,
+        explain: 'Blijf voorspelbaar! Een snellere rijder rekent erop dat jij je normale lijn rijdt.'
+      },
+      {
+        q: 'Wat betekent de zwart-wit diagonaal gedeelde vlag met jouw nummer?',
+        options: [
+          'Einde van de race',
+          'Officiële waarschuwing voor onsportief rijgedrag',
+          'Glad wegdek in de volgende bocht'
+        ],
+        correct: 1,
+        explain: 'Dit is je laatste waarschuwing. Bij nog een overtreding volgt de zwarte vlag.'
+      },
+      {
+        q: 'Je spint en komt stil te staan in de bandenstapel. Wat doe je?',
+        options: [
+          'Uitstappen en zelf de kart terugduwen op de baan',
+          'Blijven zitten, één hand omhoog steken en wachten op hulp',
+          'Helm afzetten zodat de marshal je beter ziet'
+        ],
+        correct: 1,
+        explain: 'Stap nooit uit op een actieve kartbaan en houd je helm altijd op!'
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function openQuizModal() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById('quiz-modal').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function closeQuizModal() {
+      document.getElementById('quiz-modal').classList.add('hidden');
+    }
+
+    function renderQuizQuestion() {
+      const body = document.getElementById('quiz-body');
+      if (currentQ >= quizQuestions.length) {
+        body.innerHTML = `
+          <div class="text-center py-4 space-y-4">
+            <div class="text-4xl">${score >= 4 ? '🏆' : '🏁'}</div>
+            <h4 class="text-2xl font-extrabold text-white">Score: ${score} / ${quizQuestions.length}</h4>
+            <p class="text-slate-400 text-sm">
+              ${score === 5 ? 'Uitstekend! Je kent alle vlagregels als een echte coureur.' :
+                score >= 3 ? 'Goed gedaan! Lees de gemiste vlaggen nog even na voor je de baan op gaat.' :
+                'Neem het vlaggenoverzicht nog eens rustig door voordat je gaat rijden.'}
+            </p>
+            <div class="flex gap-3 justify-center pt-2">
+              <button onclick="openQuizModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm font-bold">Opnieuw spelen</button>
+              <button onclick="closeQuizModal()" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-sm font-bold">Sluiten</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizQuestions[currentQ];
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex justify-between text-xs text-slate-400 font-semibold">
+            <span>Vraag ${currentQ + 1} van ${quizQuestions.length}</span>
+            <span>Score: ${score}</span>
+          </div>
+          <p class="text-white font-bold text-base">${item.q}</p>
+          <div class="space-y-2" id="quiz-options">
+            ${item.options.map((opt, idx) => `
+              <button onclick="answerQuiz(${idx})" class="w-full text-left p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 text-sm text-slate-200 transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-feedback" class="hidden rounded-xl p-3 text-xs"></div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(selectedIdx) {
+      const item = quizQuestions[currentQ];
+      const buttons = document.querySelectorAll('#quiz-options button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.correct) {
+          btn.classList.remove('bg-slate-950', 'border-slate-800');
+          btn.classList.add('bg-emerald-950/70', 'border-emerald-500', 'text-emerald-200');
+        } else if (idx === selectedIdx) {
+          btn.classList.remove('bg-slate-950', 'border-slate-800');
+          btn.classList.add('bg-red-950/70', 'border-red-500', 'text-red-200');
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      if (selectedIdx === item.correct) {
+        score++;
+        fb.classList.add('bg-emerald-500/10', 'border', 'border-emerald-500/30', 'text-emerald-300');
+        fb.innerHTML = `<strong>Goed!</strong> ${item.explain}`;
+      } else {
+        fb.classList.add('bg-red-500/10', 'border', 'border-red-500/30', 'text-red-300');
+        fb.innerHTML = `<strong>Helaas!</strong> ${item.explain}`;
+      }
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'mt-3 w-full py-2.5 bg-white text-slate-950 font-bold rounded-xl text-sm hover:bg-slate-200 transition';
+      nextBtn.textContent = currentQ + 1 < quizQuestions.length ? 'Volgende vraag →' : 'Bekijk resultaat';
+      nextBtn.onclick = () => {
+        currentQ++;
+        renderQuizQuestion();
+      };
+      fb.appendChild(nextBtn);
+    }
+
+    // Initialisatie
+    renderFlags('all');
+    selectPhase(1);
+  </script>
+</body>
+</html>
