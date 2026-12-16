@@ -1,0 +1,22 @@
+{
+  "name": "KartAcademy — Regels, Vlaggen & Inhalen",
+  "short_name": "KartAcademy",
+  "description": "Officiële kartvlaggen, inhalen in stappen, ideale lijn en tips voor beginners en gevorderden.",
+  "start_url": "/kart-academy/",
+  "scope": "/kart-academy/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "https://mauricewal-glitch.github.io/kart-academy/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://mauricewal-glitch.github.io/kart-academy/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
