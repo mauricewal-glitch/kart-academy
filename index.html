@@ -253,7 +253,7 @@
 
       <!-- Interactieve Bocht Visualizer -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        
+
         <!-- SVG Canvas links -->
         <div class="lg:col-span-7 flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -274,7 +274,7 @@
             <svg viewBox="0 0 600 400" class="w-full h-full max-h-[380px] select-none">
               <!-- Gras / Uitloop -->
               <rect width="600" height="400" fill="#0b1322" />
-              
+
               <!-- Grid lijnen subtiel -->
               <g stroke="#1e293b" stroke-width="0.5" opacity="0.5">
                 <line x1="0" y1="100" x2="600" y2="100" />
@@ -298,7 +298,7 @@
               <!-- Kerbstones (Rood/Wit) -->
               <path d="M 14 290 L 14 190" stroke="#ef4444" stroke-width="6" stroke-dasharray="10,10" />
               <path d="M 14 290 L 14 190" stroke="#ffffff" stroke-width="6" stroke-dasharray="10,10" stroke-dashoffset="10" />
-              
+
               <path d="M 210 155 C 245 145, 305 145, 340 155" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="10,10" />
               <path d="M 210 155 C 245 145, 305 145, 340 155" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="10,10" stroke-dashoffset="10" />
 
@@ -592,7 +592,7 @@
         category: 'rijder',
         badge: 'Waarschuwingssignaal',
         badgeColor: 'bg-slate-700 text-slate-200 border-slate-600',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -614,17 +614,17 @@
         category: 'rijder',
         badge: 'Defect → Pit (≤ 3 ronden)',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Vlagdoek -->
-                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="#111827" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))"/>
+                    <!-- Vlagdoek met zichtbare rand op donkere UI -->
+                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="#262f40" stroke="#94a3b8" stroke-width="1.4" filter="drop-shadow(0 2px 5px rgba(0,0,0,0.65))"/>
                     <!-- Gele bol -->
-                    <circle cx="52" cy="23" r="11" fill="#fbbf24"/>
+                    <circle cx="52" cy="23" r="11" fill="#fbbf24" stroke="#fef08a" stroke-width="0.6"/>
                     <!-- Plooien -->
-                    <path d="M 32 6 Q 34 20, 36 38" stroke="#ffffff" stroke-width="1.5" opacity="0.08" fill="none"/>
-                    <path d="M 68 8 Q 70 21, 72 38" stroke="#ffffff" stroke-width="1.5" opacity="0.08" fill="none"/>
+                    <path d="M 32 6 Q 34 20, 36 38" stroke="#e2e8f0" stroke-width="1.3" opacity="0.16" fill="none"/>
+                    <path d="M 68 8 Q 70 21, 72 38" stroke="#090d16" stroke-width="1.5" opacity="0.35" fill="none"/>
                   </svg>
                  </div>`,
         meaning: 'Defect aan kart of rijder.',
@@ -636,16 +636,16 @@
         category: 'rijder',
         badge: 'Direct naar pit',
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Vlagdoek -->
-                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="#111827" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))"/>
+                    <!-- Vlagdoek met zichtbare rand op donkere UI -->
+                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="#262f40" stroke="#94a3b8" stroke-width="1.4" filter="drop-shadow(0 2px 5px rgba(0,0,0,0.65))"/>
                     <!-- Diepte -->
-                    <path d="M 32 6 Q 34 20, 36 38" stroke="#ffffff" stroke-width="1.5" opacity="0.08" fill="none"/>
-                    <path d="M 52 9 Q 54 22, 56 38" stroke="#ffffff" stroke-width="1.5" opacity="0.06" fill="none"/>
-                    <path d="M 72 7 Q 74 21, 76 38" stroke="#ffffff" stroke-width="1.5" opacity="0.08" fill="none"/>
+                    <path d="M 32 6 Q 34 20, 36 38" stroke="#e2e8f0" stroke-width="1.3" opacity="0.14" fill="none"/>
+                    <path d="M 52 9 Q 54 22, 56 38" stroke="#f8fafc" stroke-width="1.2" opacity="0.12" fill="none"/>
+                    <path d="M 72 7 Q 74 21, 76 38" stroke="#090d16" stroke-width="1.5" opacity="0.35" fill="none"/>
                   </svg>
                  </div>`,
         meaning: 'Directe oproep om de baan te verlaten; race kan klaar zijn.',
@@ -657,7 +657,7 @@
         category: 'gevaar',
         badge: 'Verandering van grip',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -689,7 +689,7 @@
         category: 'gevaar',
         badge: 'Langzaam rijdend',
         badgeColor: 'bg-slate-200/20 text-slate-200 border-slate-400/40',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -710,7 +710,7 @@
         category: 'rijder',
         badge: 'Je wordt gelapt → Pit',
         badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -740,7 +740,7 @@
         category: 'sessie',
         badge: 'Ruimte maken',
         badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -762,7 +762,7 @@
         category: 'sessie',
         badge: 'Snellere kart komt aan',
         badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -782,7 +782,7 @@
         category: 'sessie',
         badge: 'Valse start (Rollende start)',
         badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -811,7 +811,7 @@
         category: 'gevaar',
         badge: 'Gevaar · Niet inhalen',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -832,7 +832,7 @@
         category: 'gevaar',
         badge: 'Slow procedure',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -851,7 +851,7 @@
         category: 'gevaar',
         badge: 'Ernstig gevaar · ≤ 10 sec',
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -871,7 +871,7 @@
         category: 'gevaar',
         badge: 'Stoppen buiten ideale lijn',
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
@@ -890,7 +890,7 @@
         category: 'sessie',
         badge: 'Einde heat / race',
         badgeColor: 'bg-slate-700 text-white border-slate-500',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-center relative overflow-hidden">
+        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
                   <svg class="w-24 h-16" viewBox="0 0 100 60">
                     <!-- Stok -->
                     <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
