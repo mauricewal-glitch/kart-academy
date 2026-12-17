@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <title>KartAcademy — Regels, Vlaggen, Inhalen, Ideale Lijn & Tips</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -119,10 +121,10 @@
 
       <!-- Filter knoppen vlaggen -->
       <div class="flex flex-wrap gap-2">
-        <button onclick="filterFlags('all')" class="flag-filter active bg-slate-800 text-white border border-slate-600 px-3 py-1.5 rounded-lg text-xs font-semibold">Alle vlaggen (14)</button>
-        <button onclick="filterFlags('gevaar')" class="flag-filter bg-slate-900 text-slate-400 border border-slate-800 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Gevaar, VSC & Rood</button>
-        <button onclick="filterFlags('rijder')" class="flag-filter bg-slate-900 text-slate-400 border border-slate-800 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Waarschuwing & Pit</button>
-        <button onclick="filterFlags('sessie')" class="flag-filter bg-slate-900 text-slate-400 border border-slate-800 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Blauw, Start & Einde</button>
+        <button onclick="filterFlags('all', this)" class="flag-filter active bg-slate-800 text-white border border-slate-600 px-3 py-1.5 rounded-lg text-xs font-semibold">Alle vlaggen (14)</button>
+        <button onclick="filterFlags('gevaar', this)" class="flag-filter bg-slate-900 text-slate-400 border border-slate-800 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Gevaar, VSC & Rood</button>
+        <button onclick="filterFlags('rijder', this)" class="flag-filter bg-slate-900 text-slate-400 border border-slate-800 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Waarschuwing & Pit</button>
+        <button onclick="filterFlags('sessie', this)" class="flag-filter bg-slate-900 text-slate-400 border border-slate-800 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Blauw, Start & Einde</button>
       </div>
 
       <!-- Grid van vlaggen -->
@@ -583,9 +585,9 @@
 
   <script>
     // ==========================================
-    // HELPER: REALISTISCHE 3D-STOF VLAGGEN (STIJL ALS REFERENTIEBEELD)
+    // HELPER: REALISTISCHE 3D-STOF VLAGGEN ZONDER TEKST
     // ==========================================
-    function renderPole(x = 11, y = 4, height = 54) {
+    function renderPole(x = 12, y = 4, height = 54) {
       return `
         <defs>
           <linearGradient id="wood-pole" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -603,7 +605,6 @@
     function renderClothShading(clipId, isDark = false) {
       return `
         <g clip-path="url(#${clipId})" pointer-events="none">
-          <!-- Zachte 3D-stof golving (licht en schaduw over het doek) -->
           <linearGradient id="cloth-lighting-${clipId}" x1="0%" y1="0%" x2="100%" y2="15%">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="${isDark ? '0.09' : '0.16'}"/>
             <stop offset="22%" stop-color="#000000" stop-opacity="${isDark ? '0.32' : '0.18'}"/>
@@ -613,14 +614,12 @@
           </linearGradient>
           <rect x="10" y="2" width="88" height="46" fill="url(#cloth-lighting-${clipId})"/>
 
-          <!-- Fijne plooilijnen -->
           <path d="M 30 6 Q 33 22, 30 40" stroke="#000000" stroke-width="2.4" opacity="${isDark ? '0.45' : '0.16'}" fill="none"/>
           <path d="M 33 6 Q 36 22, 33 40" stroke="#ffffff" stroke-width="1.4" opacity="${isDark ? '0.14' : '0.24'}" fill="none"/>
           <path d="M 54 7 Q 57 22, 54 40" stroke="#000000" stroke-width="2.2" opacity="${isDark ? '0.42' : '0.15'}" fill="none"/>
           <path d="M 57 7 Q 60 22, 57 40" stroke="#ffffff" stroke-width="1.4" opacity="${isDark ? '0.16' : '0.25'}" fill="none"/>
           <path d="M 75 6 Q 78 22, 75 40" stroke="#000000" stroke-width="2.2" opacity="${isDark ? '0.42' : '0.15'}" fill="none"/>
 
-          <!-- Subtiele randbelichting zodat ook zwarte vlaggen duidelijk loskomen -->
           <path d="M 14 8 Q 34 4, 54 9 T 92 7 L 91 38 Q 71 41, 52 36 T 14 40 Z"
                 fill="none"
                 stroke="${isDark ? '#cbd5e1' : '#ffffff'}"
@@ -656,7 +655,7 @@
     }
 
     // ==========================================
-    // DATA: VLAGGEN (KARTLES)
+    // DATA: VLAGGEN (14 KARTLESVLAGGEN)
     // ==========================================
     const flagsData = [
       {
@@ -944,14 +943,14 @@
       `).join('');
     }
 
-    function filterFlags(category) {
+    function filterFlags(category, clickedBtn) {
       document.querySelectorAll('.flag-filter').forEach(btn => {
         btn.classList.remove('bg-slate-800', 'text-white', 'border-slate-600');
         btn.classList.add('bg-slate-900', 'text-slate-400', 'border-slate-800');
       });
-      if (event && event.target) {
-        event.target.classList.remove('bg-slate-900', 'text-slate-400', 'border-slate-800');
-        event.target.classList.add('bg-slate-800', 'text-white', 'border-slate-600');
+      if (clickedBtn) {
+        clickedBtn.classList.remove('bg-slate-900', 'text-slate-400', 'border-slate-800');
+        clickedBtn.classList.add('bg-slate-800', 'text-white', 'border-slate-600');
       }
       renderFlags(category);
     }
@@ -1050,58 +1049,206 @@
     }
 
     // ==========================================
-    // VLAGGEN QUIZ LOGICA
+    // VLAGGEN QUIZ LOGICA (18 VRAGEN)
     // ==========================================
     const quizQuestions = [
       {
-        q: 'Je ziet een ZWARTE vlag met een GELE bol (meatball). Wat moet je doen?',
+        q: "Wat betekent de groene vlag tijdens een race of kwalificatie?",
         options: [
-          'Binnen 3 ronden naar de pit rijden wegens een defect aan kart of rijder',
-          'Direct stoppen op de baan naast de marshal',
-          'Alleen rustiger rijden maar op de baan blijven'
+          "Je mag inhalen en het circuit is weer helemaal vrij",
+          "Je moet direct naar de pits",
+          "Er is olie of water op de baan",
+          "Laatste ronde van de heat"
         ],
         correct: 0,
-        explain: 'Bij zwart met gele bol (meatball) rijd je binnen 3 ronden naar de pit vanwege een defect aan kart of rijder.'
+        exp: "De groene vlag geeft aan dat de baan weer veilig en vrij is na een gevaarlijke situatie (zoals geel) en dat je weer op volle snelheid mag racen en inhalen."
       },
       {
-        q: 'Wat is het verschil tussen zwaaiend BLAUW en strak BLAUW?',
+        q: "Wat betekent de groene vlag met een gele V (chevron) bij een rollende start?",
         options: [
-          'Bij strak blauw moet je direct stoppen; bij zwaaiend blauw mag je inhalen',
-          'Bij zwaaiend blauw moet je ruimte maken in de eerstvolgende bocht; bij strak blauw hoeft dat nog niet (mag wel)',
-          'Ze betekenen allebei dat je de pit in moet'
-        ],
-        correct: 1,
-        explain: 'Zwaaiend blauw betekent ruimte maken bij de eerstvolgende gelegenheid; strak blauw waarschuwt dat een snellere kart aankomt (nog niet verplicht).'
-      },
-      {
-        q: 'Wat betekent de vlag GROEN met een GELE V bij een rollende start?',
-        options: [
-          'Valse start: nieuwe formatieronde',
-          'Einde van de race',
-          'Gladde baan in sector 1'
+          "Start afgebroken, extra opwarmronde",
+          "Je mag gas geven en inhalen",
+          "Valse start geconstateerd",
+          "Direct stoppen op de grid"
         ],
         correct: 0,
-        explain: 'Groen met een gele V bij een rollende start betekent een valse start en dus een nieuwe formatieronde.'
+        exp: "Bij een rollende start betekent groen met een gele V dat de start is afgebroken. Houd je positie en snelheid en rijd nog een rustige opwarmronde."
       },
       {
-        q: 'Je ziet STRAK ROOD. Wat is de juiste actie?',
+        q: "Je ziet een stilgehouden gele vlag bij een bocht. Wat moet je doen?",
         options: [
-          'Vol gas doorrijden tot de finish',
-          'Stoppen buiten de ideale racelijn, alleen inhalen voor een veilige plek en afstand houden bij stilstaan',
-          'Op de ideale lijn blijven staan'
-        ],
-        correct: 1,
-        explain: 'Bij strak rood stop je buiten de ideale racelijn, haal je alleen in voor een veilige plek en houd je afstand bij stilstaan.'
-      },
-      {
-        q: 'Wat betekent BLAUW met een ROOD KRUIS?',
-        options: [
-          'Je wordt gelapt / rijdt te traag: ga naar de pit',
-          'De baan is weer vrij om in te halen',
-          'Er is een langzaam rijdende kart voor je'
+          "Gevaar naast de baan: gas iets inhouden en niet inhalen",
+          "Vol gas doorrijden tot je de volgende bocht ziet",
+          "Direct de pits inrijden",
+          "Volledig stoppen op de baan"
         ],
         correct: 0,
-        explain: 'Blauw met een rood kruis betekent dat je wordt gelapt / te traag rijdt en naar de pit moet gaan.'
+        exp: "Bij een stilgehouden gele vlag is er gevaar buiten de ideale lijn (of naast de baan). Verhoog je oplettendheid, verminder snelheid en inhalen is verboden."
+      },
+      {
+        q: "Wat is het verschil tussen een zwaaiende gele vlag en een stilgehouden gele vlag?",
+        options: [
+          "Zwaaiend betekent direct gevaar op de baan: klaar zijn om uit te wijken of te stoppen",
+          "Zwaaiend betekent dat de race direct is afgelopen",
+          "Bij zwaaiend geel mag je wél inhalen",
+          "Er is geen verschil"
+        ],
+        correct: 0,
+        exp: "Een zwaaiende gele vlag waarschuwt voor acuut gevaar op de baan zelf (bijv. een gespinde kart). Inhalen is streng verboden en je moet sterk afremmen."
+      },
+      {
+        q: "Wat betekent een geel-rood gestreepte vlag?",
+        options: [
+          "Gladde baan door olie, water of vuil",
+          "Einde van de race",
+          "Langzamere kart voor je",
+          "Straf voor onreglementair rijden"
+        ],
+        correct: 0,
+        exp: "De geel-rood gestreepte vlag waarschuwt voor een verminderde grip op de baan, meestal door olie, water, koelvloeistof of grind/zand."
+      },
+      {
+        q: "Wat moet je doen bij een strakke (stilgehouden) rode vlag?",
+        options: [
+          "Direct snelheid verminderen, niet inhalen en rustig terugrijden naar de pits/grid",
+          "Vol gas doorrijden naar de finishlijn",
+          "Gelijk je kart langs de vangrail parkeren en uitstappen",
+          "Alleen in de volgende bocht even inhouden"
+        ],
+        correct: 0,
+        exp: "Rood betekent dat de sessie of race per direct is stilgelegd. Haal niet meer in, verlaag je snelheid veilig en volg de aanwijzingen van de baancommissarissen naar de pits/grid."
+      },
+      {
+        q: "Wat is het verschil tussen een stilgehouden (strakke) blauwe vlag en een zwaaiende blauwe vlag?",
+        options: [
+          "Strak: snellere rijder komt dichterbij. Zwaaiend: snellere rijder wil je nu direct inhalen",
+          "Strak betekent dat je gediskwalificeerd bent",
+          "Zwaaiend blauw betekent gladde baan",
+          "Beide betekenen dat je de pits in moet"
+        ],
+        correct: 0,
+        exp: "Bij strak blauw zie je dat een snellere kart eraan komt. Bij zwaaiend blauw zit die rijder vlak achter je en moet je op een veilige manier ruimte geven zonder onvoorspelbaar te sturen."
+      },
+      {
+        q: "Wat betekent de blauwe vlag met een rood kruis (diagonale strepen)?",
+        options: [
+          "Je bent op een ronde gezet en moet direct terug naar de pits (of uit de race)",
+          "Je hebt de snelste ronde gereden",
+          "Er is een technisch probleem met je band",
+          "De baan is weer vrij na geel"
+        ],
+        correct: 0,
+        exp: "In veel huurkarts- en jeugdseries betekent blauw met rood kruis dat je op een ronde wordt gezet of de baan veilig moet verlaten om de leiders niet te hinderen."
+      },
+      {
+        q: "Je ziet een zwarte vlag met een oranje/gele bol (de 'meatball'-vlag) met jouw kartnummer. Wat betekent dit?",
+        options: [
+          "Technisch defect aan je kart (bijv. losse bumper): direct de pits in voor controle",
+          "Je bent gediskwalificeerd wegens wangedrag",
+          "Je mag nog één ronde rijden",
+          "Je hebt een tijdstraf van 5 seconden"
+        ],
+        correct: 0,
+        exp: "De meatball-vlag waarschuwt voor een mechanisch probleem dat gevaarlijk kan zijn voor jezelf of anderen. Rijd aan het einde van de ronde direct de pits in."
+      },
+      {
+        q: "Wat betekent een volledig zwarte vlag met jouw kartnummer?",
+        options: [
+          "Diskwalificatie of ernstige overtreding: je moet direct naar de pits",
+          "Einde van de training",
+          "Gladde baan",
+          "Je hebt een waarschuwing maar mag doorrijden"
+        ],
+        correct: 0,
+        exp: "De volledig zwarte vlag betekent dat je om veiligheidsredenen of vanwege een zware overtreding direct de baan moet verlaten en je moet melden bij de wedstrijdleiding."
+      },
+      {
+        q: "Wat betekent de half-zwarte, half-witte (diagonaal verdeelde) vlag met jouw nummer?",
+        options: [
+          "Laatste waarschuwing voor onsportief rijgedrag of herhaaldelijk afkorten",
+          "Je kart mist een stuk bodywerk",
+          "Laatste ronde van de race",
+          "Valse start door een ander"
+        ],
+        correct: 0,
+        exp: "Dit is je laatste officiële waarschuwing (als een gele kaart in het voetbal). Bij een volgende overtreding krijg je meestal de zwarte vlag."
+      },
+      {
+        q: "Wat betekent een witte vlag tijdens de race?",
+        options: [
+          "Er rijdt een veel langzamer voertuig (of ambulance/sleepkart) op de baan",
+          "Laatste ronde van de heat",
+          "De baan is nat",
+          "Overgave / ik stop ermee"
+        ],
+        correct: 0,
+        exp: "In Europese kartsport/autosport waarschuwt de witte vlag voor een traag rijdend voertuig op het circuit. Let extra op waar je rijdt."
+      },
+      {
+        q: "Wat betekent de zwart-wit geblokte vlag?",
+        options: [
+          "Einde van de sessie of race: snelheid minderen en rustig naar de pits rijden",
+          "Er is een ongeluk gebeurd",
+          "Je moet een ronde extra rijden",
+          "Vrije baan om in te halen"
+        ],
+        correct: 0,
+        exp: "De finishvlag geeft het einde van de training, kwalificatie of race aan. Rem rustig af, blijf alert en rijd zonder te inhalen naar de uitloop/pits."
+      },
+      {
+        q: "Waar rijd je in een bocht volgens de basisregels van de ideale lijn?",
+        options: [
+          "Buiten -> Binnen (apex) -> Buiten",
+          "Binnen -> Buiten -> Binnen",
+          "Altijd strak aan de buitenkant blijven",
+          "Midden op de baan om de kortste route te pakken"
+        ],
+        correct: 0,
+        exp: "Door wijd in te sturen, de binnenkant (apex) te raken en wijd uit te komen maak je de bocht zo ruim mogelijk en houd je de hoogste snelheid vast."
+      },
+      {
+        q: "Wat is het belangrijkste doel bij het kiezen van de 'apex' (het raakpunt aan de binnenkant van de bocht)?",
+        options: [
+          "Zo vroeg mogelijk weer rechtuit kunnen versnellen op het volgende rechte stuk",
+          "Zo laat mogelijk remmen terwijl je dwars gaat",
+          "Zo dicht mogelijk tegen de bumper van je voorganger zitten",
+          "Alle kerbstones vermijden"
+        ],
+        correct: 0,
+        exp: "Een goede exitsnelheid telt over het hele volgende rechte stuk door. Daarom is een iets latere apex vaak sneller dan te vroeg insturen."
+      },
+      {
+        q: "Wanneer mag je volgens de inhaalstappen veilig naast een andere kart komen aan de binnenkant van een bocht?",
+        options: [
+          "Wanneer jouw voorwielen minstens ter hoogte van de achterwielen/helft van de andere kart zitten vóór het instuurpunt",
+          "Zodra je achterbumper de baan raakt",
+          "Alleen als je hem eerst zachtjes aantipt (bump-draft)",
+          "Altijd, degene achteraan heeft voorrang"
+        ],
+        correct: 0,
+        exp: "Je moet ruim op tijd overlap hebben vóórdat de verdedigende rijder instuurt, zodat hij je kan zien en ruimte kan laten."
+      },
+      {
+        q: "Waarom is 'duiken' (divebomben) van heel ver achter je voorganger gevaarlijk?",
+        options: [
+          "De ander verwacht je niet bij het insturen, waardoor de kans op een botsing groot is",
+          "Je motor slaat erdoor af",
+          "Je wordt altijd sneller door te divebomben",
+          "Het is alleen verboden in de regen"
+        ],
+        correct: 0,
+        exp: "Vanuit te ver weg laat remmen leidt er vaak toe dat je de bocht niet haalt of de andere rijder raakt die al de normale lijn instuurt."
+      },
+      {
+        q: "Welke houding is het beste direct ná een geslaagde inhaalactie?",
+        options: [
+          "Kijk weer vooruit op je eigen lijn en maak ruimte vrij zodat je snelheid houdt",
+          "Blijf de hele tijd achterom kijken naar de ingehaalde rijder",
+          "Snijd hem direct scherp af voor zijn voorbumper",
+          "Ga midden op de baan slingeren om je plek te verdedigen"
+        ],
+        correct: 0,
+        exp: "Direct weer focussen op de volgende bocht zorgt voor maximale exitsnelheid. Afwisselend slingeren (weaven) en afsnijden zijn gevaarlijk en verboden."
       }
     ];
 
@@ -1124,12 +1271,12 @@
       if (currentQ >= quizQuestions.length) {
         body.innerHTML = `
           <div class="text-center py-4 space-y-4">
-            <div class="text-4xl">${score >= 4 ? '🏆' : '🏁'}</div>
+            <div class="text-4xl">${score >= 14 ? '🏆' : '🏁'}</div>
             <h4 class="text-2xl font-extrabold text-white">Score: ${score} / ${quizQuestions.length}</h4>
             <p class="text-slate-400 text-sm">
-              ${score === 5 ? 'Uitstekend! Je kent alle lesvlaggen uit je hoofd.' :
-                score >= 3 ? 'Goed gedaan! Bekijk de gemiste vlaggen nog even voor je volgende kartles.' :
-                'Neem het vlaggenoverzicht nog eens door voordat je de baan op gaat.'}
+              ${score >= 16 ? 'Uitstekend! Je kent vrijwel alle lesvlaggen en raceregels uit je hoofd.' :
+                score >= 11 ? 'Goed gedaan! Bekijk de gemiste vragen nog even voor je volgende kartles.' :
+                'Neem het vlaggenoverzicht en de inhaalstappen nog eens door voordat je de baan op gaat.'}
             </p>
             <div class="flex gap-3 justify-center pt-2">
               <button onclick="openQuizModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm font-bold">Opnieuw spelen</button>
@@ -1179,10 +1326,10 @@
       if (selectedIdx === item.correct) {
         score++;
         fb.classList.add('bg-emerald-500/10', 'border', 'border-emerald-500/30', 'text-emerald-300');
-        fb.innerHTML = `<strong>Goed!</strong> ${item.explain}`;
+        fb.innerHTML = `<strong>Goed!</strong> ${item.exp}`;
       } else {
         fb.classList.add('bg-red-500/10', 'border', 'border-red-500/30', 'text-red-300');
-        fb.innerHTML = `<strong>Helaas!</strong> ${item.explain}`;
+        fb.innerHTML = `<strong>Helaas!</strong> ${item.exp}`;
       }
 
       const nextBtn = document.createElement('button');
