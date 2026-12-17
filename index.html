@@ -583,7 +583,80 @@
 
   <script>
     // ==========================================
-    // DATA: VLAGGEN (KARTLES) - REALISTISCHE SVG-TEKENINGEN ZONDER TEKST
+    // HELPER: REALISTISCHE 3D-STOF VLAGGEN (STIJL ALS REFERENTIEBEELD)
+    // ==========================================
+    function renderPole(x = 11, y = 4, height = 54) {
+      return `
+        <defs>
+          <linearGradient id="wood-pole" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6b4423"/>
+            <stop offset="35%" stop-color="#b47b44"/>
+            <stop offset="70%" stop-color="#85562c"/>
+            <stop offset="100%" stop-color="#4a2e16"/>
+          </linearGradient>
+        </defs>
+        <rect x="${x}" y="${y}" width="3.2" height="${height}" rx="1.6" fill="url(#wood-pole)"/>
+        <circle cx="${x + 1.6}" cy="${y}" r="2.2" fill="#c78d52"/>
+      `;
+    }
+
+    function renderClothShading(clipId, isDark = false) {
+      return `
+        <g clip-path="url(#${clipId})" pointer-events="none">
+          <!-- Zachte 3D-stof golving (licht en schaduw over het doek) -->
+          <linearGradient id="cloth-lighting-${clipId}" x1="0%" y1="0%" x2="100%" y2="15%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="${isDark ? '0.09' : '0.16'}"/>
+            <stop offset="22%" stop-color="#000000" stop-opacity="${isDark ? '0.32' : '0.18'}"/>
+            <stop offset="48%" stop-color="#ffffff" stop-opacity="${isDark ? '0.14' : '0.22'}"/>
+            <stop offset="75%" stop-color="#000000" stop-opacity="${isDark ? '0.35' : '0.20'}"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="${isDark ? '0.08' : '0.12'}"/>
+          </linearGradient>
+          <rect x="10" y="2" width="88" height="46" fill="url(#cloth-lighting-${clipId})"/>
+
+          <!-- Fijne plooilijnen -->
+          <path d="M 30 6 Q 33 22, 30 40" stroke="#000000" stroke-width="2.4" opacity="${isDark ? '0.45' : '0.16'}" fill="none"/>
+          <path d="M 33 6 Q 36 22, 33 40" stroke="#ffffff" stroke-width="1.4" opacity="${isDark ? '0.14' : '0.24'}" fill="none"/>
+          <path d="M 54 7 Q 57 22, 54 40" stroke="#000000" stroke-width="2.2" opacity="${isDark ? '0.42' : '0.15'}" fill="none"/>
+          <path d="M 57 7 Q 60 22, 57 40" stroke="#ffffff" stroke-width="1.4" opacity="${isDark ? '0.16' : '0.25'}" fill="none"/>
+          <path d="M 75 6 Q 78 22, 75 40" stroke="#000000" stroke-width="2.2" opacity="${isDark ? '0.42' : '0.15'}" fill="none"/>
+
+          <!-- Subtiele randbelichting zodat ook zwarte vlaggen duidelijk loskomen -->
+          <path d="M 14 8 Q 34 4, 54 9 T 92 7 L 91 38 Q 71 41, 52 36 T 14 40 Z"
+                fill="none"
+                stroke="${isDark ? '#cbd5e1' : '#ffffff'}"
+                stroke-width="${isDark ? '1.3' : '0.7'}"
+                opacity="${isDark ? '0.55' : '0.25'}"/>
+        </g>
+      `;
+    }
+
+    function flagSvgWrapper(clipId, contentSvg, isDark = false) {
+      const clothPath = "M 14 8 Q 34 4, 54 9 T 92 7 L 91 38 Q 71 41, 52 36 T 14 40 Z";
+      return `
+        <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
+          <svg class="w-28 h-16" viewBox="0 0 104 60">
+            <defs>
+              <clipPath id="${clipId}">
+                <path d="${clothPath}"/>
+              </clipPath>
+              <filter id="shadow-${clipId}" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.55"/>
+              </filter>
+            </defs>
+            ${renderPole(12, 4, 54)}
+            <g filter="url(#shadow-${clipId})">
+              <g clip-path="url(#${clipId})">
+                ${contentSvg}
+              </g>
+              ${renderClothShading(clipId, isDark)}
+            </g>
+          </svg>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // DATA: VLAGGEN (KARTLES)
     // ==========================================
     const flagsData = [
       {
@@ -592,19 +665,10 @@
         category: 'rijder',
         badge: 'Waarschuwingssignaal',
         badgeColor: 'bg-slate-700 text-slate-200 border-slate-600',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Vlagdoek wapperend met diagonaal -->
-                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))"/>
-                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="#111827" clip-path="polygon(0 0, 100% 0, 0 100%)"/>
-                    <!-- Schaduwplooien voor diepte -->
-                    <path d="M 28 6 Q 32 20, 36 38" stroke="#000000" stroke-width="1.5" opacity="0.12" fill="none"/>
-                    <path d="M 50 9 Q 54 22, 56 38" stroke="#ffffff" stroke-width="1.5" opacity="0.18" fill="none"/>
-                    <path d="M 68 8 Q 72 21, 74 38" stroke="#000000" stroke-width="1.5" opacity="0.12" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: flagSvgWrapper('clip-bw', `
+          <rect x="10" y="2" width="88" height="46" fill="#f8fafc"/>
+          <polygon points="12,5 94,5 12,43" fill="#18202c"/>
+        `, true),
         meaning: 'Waarschuwingssignaal voor rijgedrag.',
         action: 'Pas je rijgedrag direct aan; dit is een waarschuwingssignaal.'
       },
@@ -614,19 +678,10 @@
         category: 'rijder',
         badge: 'Defect → Pit (≤ 3 ronden)',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Vlagdoek met zichtbare rand op donkere UI -->
-                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="#262f40" stroke="#94a3b8" stroke-width="1.4" filter="drop-shadow(0 2px 5px rgba(0,0,0,0.65))"/>
-                    <!-- Gele bol -->
-                    <circle cx="52" cy="23" r="11" fill="#fbbf24" stroke="#fef08a" stroke-width="0.6"/>
-                    <!-- Plooien -->
-                    <path d="M 32 6 Q 34 20, 36 38" stroke="#e2e8f0" stroke-width="1.3" opacity="0.16" fill="none"/>
-                    <path d="M 68 8 Q 70 21, 72 38" stroke="#090d16" stroke-width="1.5" opacity="0.35" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: flagSvgWrapper('clip-meatball', `
+          <rect x="10" y="2" width="88" height="46" fill="#1e2636"/>
+          <circle cx="53" cy="23.5" r="10.5" fill="#facc15"/>
+        `, true),
         meaning: 'Defect aan kart of rijder.',
         action: 'Rij naar de pit (binnen 3 ronden).'
       },
@@ -636,18 +691,9 @@
         category: 'rijder',
         badge: 'Direct naar pit',
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Vlagdoek met zichtbare rand op donkere UI -->
-                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="#262f40" stroke="#94a3b8" stroke-width="1.4" filter="drop-shadow(0 2px 5px rgba(0,0,0,0.65))"/>
-                    <!-- Diepte -->
-                    <path d="M 32 6 Q 34 20, 36 38" stroke="#e2e8f0" stroke-width="1.3" opacity="0.14" fill="none"/>
-                    <path d="M 52 9 Q 54 22, 56 38" stroke="#f8fafc" stroke-width="1.2" opacity="0.12" fill="none"/>
-                    <path d="M 72 7 Q 74 21, 76 38" stroke="#090d16" stroke-width="1.5" opacity="0.35" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: flagSvgWrapper('clip-black', `
+          <rect x="10" y="2" width="88" height="46" fill="#1e2636"/>
+        `, true),
         meaning: 'Directe oproep om de baan te verlaten; race kan klaar zijn.',
         action: 'Rij direct naar de pit (niet stoppen op de baan).'
       },
@@ -657,29 +703,12 @@
         category: 'gevaar',
         badge: 'Verandering van grip',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Masker voor golvend doek -->
-                    <defs>
-                      <clipPath id="flag-wave-clip">
-                        <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z"/>
-                      </clipPath>
-                    </defs>
-                    <g clip-path="url(#flag-wave-clip)">
-                      <rect x="10" y="0" width="85" height="45" fill="#ef4444"/>
-                      <!-- Gele banen -->
-                      <rect x="12" y="14" width="80" height="6" fill="#fbbf24"/>
-                      <rect x="12" y="26" width="80" height="6" fill="#fbbf24"/>
-                    </g>
-                    <!-- Stok eroverheen -->
-                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="none" stroke="#1e293b" stroke-width="0.5"/>
-                    <path d="M 32 6 Q 34 20, 36 38" stroke="#000000" stroke-width="2" opacity="0.1" fill="none"/>
-                    <path d="M 52 9 Q 54 22, 56 38" stroke="#ffffff" stroke-width="1.5" opacity="0.12" fill="none"/>
-                    <path d="M 72 7 Q 74 21, 76 38" stroke="#000000" stroke-width="2" opacity="0.1" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: flagSvgWrapper('clip-yr', `
+          <rect x="10" y="2" width="88" height="46" fill="#ef4444"/>
+          <rect x="24" y="2" width="11" height="46" fill="#facc15"/>
+          <rect x="46" y="2" width="11" height="46" fill="#facc15"/>
+          <rect x="68" y="2" width="11" height="46" fill="#facc15"/>
+        `, false),
         meaning: 'Verandering van grip (bijv. door weer/omstandigheden).',
         action: 'Wees alert op gewijzigde grip op het wegdek.'
       },
@@ -689,18 +718,9 @@
         category: 'gevaar',
         badge: 'Langzaam rijdend',
         badgeColor: 'bg-slate-200/20 text-slate-200 border-slate-400/40',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Vlagdoek -->
-                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.3))"/>
-                    <!-- Plooien -->
-                    <path d="M 32 6 Q 34 20, 36 38" stroke="#64748b" stroke-width="1.5" opacity="0.1" fill="none"/>
-                    <path d="M 52 9 Q 54 22, 56 38" stroke="#ffffff" stroke-width="2" opacity="0.3" fill="none"/>
-                    <path d="M 72 7 Q 74 21, 76 38" stroke="#64748b" stroke-width="1.5" opacity="0.1" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: flagSvgWrapper('clip-white', `
+          <rect x="10" y="2" width="88" height="46" fill="#f8fafc"/>
+        `, false),
         meaning: 'Langzaam rijdend voertuig/kart op de baan.',
         action: 'Wees bedacht op een langzaam rijdende kart voor je.'
       },
@@ -710,27 +730,11 @@
         category: 'rijder',
         badge: 'Je wordt gelapt → Pit',
         badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <defs>
-                      <clipPath id="blue-cross-clip">
-                        <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z"/>
-                      </clipPath>
-                    </defs>
-                    <g clip-path="url(#blue-cross-clip)">
-                      <rect x="10" y="0" width="85" height="45" fill="#2563eb"/>
-                      <!-- Rood kruis -->
-                      <line x1="12" y1="5" x2="92" y2="42" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
-                      <line x1="92" y1="5" x2="12" y2="42" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
-                    </g>
-                    <!-- Diepte -->
-                    <path d="M 32 6 Q 34 20, 36 38" stroke="#000000" stroke-width="1.5" opacity="0.12" fill="none"/>
-                    <path d="M 52 9 Q 54 22, 56 38" stroke="#ffffff" stroke-width="1.5" opacity="0.15" fill="none"/>
-                    <path d="M 72 7 Q 74 21, 76 38" stroke="#000000" stroke-width="1.5" opacity="0.12" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: flagSvgWrapper('clip-blue-cross', `
+          <rect x="10" y="2" width="88" height="46" fill="#2563eb"/>
+          <line x1="12" y1="5" x2="94" y2="43" stroke="#dc2626" stroke-width="7.5"/>
+          <line x1="94" y1="5" x2="12" y2="43" stroke="#dc2626" stroke-width="7.5"/>
+        `, false),
         meaning: 'Je wordt gelapt / rijdt te traag.',
         action: 'Ga naar de pit (te traag).'
       },
@@ -740,19 +744,22 @@
         category: 'sessie',
         badge: 'Ruimte maken',
         badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Zwaaiende wapperende vlag -->
-                    <path d="M 12 11 Q 28 3, 44 11 T 76 4 T 92 9 L 90 39 Q 74 34, 58 41 T 26 33 T 12 43 Z" fill="#2563eb" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))"/>
-                    <!-- Golfplooien -->
-                    <path d="M 28 8 Q 30 22, 32 40" stroke="#000000" stroke-width="2" opacity="0.15" fill="none"/>
-                    <path d="M 44 10 Q 46 24, 48 41" stroke="#ffffff" stroke-width="2" opacity="0.2" fill="none"/>
-                    <path d="M 60 7 Q 62 23, 64 40" stroke="#000000" stroke-width="2" opacity="0.15" fill="none"/>
-                    <path d="M 76 5 Q 78 22, 80 40" stroke="#ffffff" stroke-width="2" opacity="0.2" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: `
+          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
+            <svg class="w-28 h-16" viewBox="0 0 104 60">
+              <defs>
+                <clipPath id="clip-blue-wave">
+                  <path d="M 14 11 Q 32 2, 50 11 T 92 7 L 90 38 Q 72 33, 54 41 T 14 42 Z"/>
+                </clipPath>
+              </defs>
+              ${renderPole(12, 4, 54)}
+              <g clip-path="url(#clip-blue-wave)">
+                <rect x="10" y="2" width="88" height="46" fill="#2563eb"/>
+              </g>
+              ${renderClothShading('clip-blue-wave', false)}
+            </svg>
+          </div>
+        `,
         meaning: 'Snellere kart achter je.',
         action: 'Maak ruimte en laat deze voorbij gaan bij de eerstvolgende gelegenheid (bocht).'
       },
@@ -762,17 +769,22 @@
         category: 'sessie',
         badge: 'Snellere kart komt aan',
         badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Strakke vlag (bijna rechthoekig) -->
-                    <path d="M 12 7 L 90 7 L 90 41 L 12 41 Z" fill="#1d4ed8" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.3))"/>
-                    <!-- Lichte speling/plooien -->
-                    <path d="M 35 7 L 35 41" stroke="#ffffff" stroke-width="1" opacity="0.1" fill="none"/>
-                    <path d="M 65 7 L 65 41" stroke="#000000" stroke-width="1" opacity="0.1" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: `
+          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
+            <svg class="w-28 h-16" viewBox="0 0 104 60">
+              <defs>
+                <clipPath id="clip-blue-flat">
+                  <polygon points="14,7 91,7 91,40 14,40"/>
+                </clipPath>
+              </defs>
+              ${renderPole(12, 4, 54)}
+              <g clip-path="url(#clip-blue-flat)">
+                <rect x="10" y="2" width="88" height="46" fill="#1d4ed8"/>
+              </g>
+              ${renderClothShading('clip-blue-flat', false)}
+            </svg>
+          </div>
+        `,
         meaning: 'Er komt een snellere kart aan.',
         action: 'Je hoeft nog geen ruimte te maken; je mag ruimte maken.'
       },
@@ -782,26 +794,10 @@
         category: 'sessie',
         badge: 'Valse start (Rollende start)',
         badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <defs>
-                      <clipPath id="green-v-clip">
-                        <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z"/>
-                      </clipPath>
-                    </defs>
-                    <g clip-path="url(#green-v-clip)">
-                      <rect x="10" y="0" width="85" height="45" fill="#059669"/>
-                      <!-- Gele V -->
-                      <path d="M 40 12 L 49 32 L 53 32 L 62 12 L 56 12 L 51 25 L 46 12 Z" fill="#fbbf24"/>
-                    </g>
-                    <!-- Diepte -->
-                    <path d="M 32 6 Q 34 20, 36 38" stroke="#000000" stroke-width="1.5" opacity="0.12" fill="none"/>
-                    <path d="M 52 9 Q 54 22, 56 38" stroke="#ffffff" stroke-width="1.5" opacity="0.15" fill="none"/>
-                    <path d="M 72 7 Q 74 21, 76 38" stroke="#000000" stroke-width="1.5" opacity="0.12" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: flagSvgWrapper('clip-green-v', `
+          <rect x="10" y="2" width="88" height="46" fill="#16a34a"/>
+          <path d="M 41 12 L 51 34 L 55 34 L 65 12 L 59 12 L 53 26 L 47 12 Z" fill="#facc15"/>
+        `, false),
         meaning: 'Valse start bij een rollende start.',
         action: 'Nieuwe formatieronde.'
       },
@@ -811,18 +807,22 @@
         category: 'gevaar',
         badge: 'Gevaar · Niet inhalen',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Zwaaiend -->
-                    <path d="M 12 11 Q 28 3, 44 11 T 76 4 T 92 9 L 90 39 Q 74 34, 58 41 T 26 33 T 12 43 Z" fill="#fbbf24" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))"/>
-                    <!-- Golfplooien -->
-                    <path d="M 28 8 Q 30 22, 32 40" stroke="#000000" stroke-width="1.5" opacity="0.1" fill="none"/>
-                    <path d="M 44 10 Q 46 24, 48 41" stroke="#ffffff" stroke-width="1.5" opacity="0.25" fill="none"/>
-                    <path d="M 60 7 Q 62 23, 64 40" stroke="#000000" stroke-width="1.5" opacity="0.1" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: `
+          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
+            <svg class="w-28 h-16" viewBox="0 0 104 60">
+              <defs>
+                <clipPath id="clip-yellow-wave">
+                  <path d="M 14 11 Q 32 2, 50 11 T 92 7 L 90 38 Q 72 33, 54 41 T 14 42 Z"/>
+                </clipPath>
+              </defs>
+              ${renderPole(12, 4, 54)}
+              <g clip-path="url(#clip-yellow-wave)">
+                <rect x="10" y="2" width="88" height="46" fill="#facc15"/>
+              </g>
+              ${renderClothShading('clip-yellow-wave', false)}
+            </svg>
+          </div>
+        `,
         meaning: 'Gevaar op de baan (Virtual safety car).',
         action: 'Niet inhalen, rustig rijden, afstand houden en hand omhoog naar marshal.'
       },
@@ -832,16 +832,22 @@
         category: 'gevaar',
         badge: 'Slow procedure',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Strakke vlag -->
-                    <path d="M 12 7 L 90 7 L 90 41 L 12 41 Z" fill="#fbbf24" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.3))"/>
-                    <path d="M 35 7 L 35 41" stroke="#ffffff" stroke-width="1" opacity="0.2" fill="none"/>
-                    <path d="M 65 7 L 65 41" stroke="#000000" stroke-width="1" opacity="0.1" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: `
+          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
+            <svg class="w-28 h-16" viewBox="0 0 104 60">
+              <defs>
+                <clipPath id="clip-yellow-flat">
+                  <polygon points="14,7 91,7 91,40 14,40"/>
+                </clipPath>
+              </defs>
+              ${renderPole(12, 4, 54)}
+              <g clip-path="url(#clip-yellow-flat)">
+                <rect x="10" y="2" width="88" height="46" fill="#eab308"/>
+              </g>
+              ${renderClothShading('clip-yellow-flat', false)}
+            </svg>
+          </div>
+        `,
         meaning: 'Slow procedure (net als safety car) om ruimte te maken voor marshals.',
         action: 'Rijd dicht bij elkaar om ruimte te maken voor marshals; inhalen pas na groene vlag.'
       },
@@ -851,17 +857,22 @@
         category: 'gevaar',
         badge: 'Ernstig gevaar · ≤ 10 sec',
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Zwaaiend -->
-                    <path d="M 12 11 Q 28 3, 44 11 T 76 4 T 92 9 L 90 39 Q 74 34, 58 41 T 26 33 T 12 43 Z" fill="#dc2626" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))"/>
-                    <path d="M 28 8 Q 30 22, 32 40" stroke="#000000" stroke-width="1.5" opacity="0.12" fill="none"/>
-                    <path d="M 44 10 Q 46 24, 48 41" stroke="#ffffff" stroke-width="1.5" opacity="0.2" fill="none"/>
-                    <path d="M 60 7 Q 62 23, 64 40" stroke="#000000" stroke-width="1.5" opacity="0.12" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: `
+          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
+            <svg class="w-28 h-16" viewBox="0 0 104 60">
+              <defs>
+                <clipPath id="clip-red-wave">
+                  <path d="M 14 11 Q 32 2, 50 11 T 92 7 L 90 38 Q 72 33, 54 41 T 14 42 Z"/>
+                </clipPath>
+              </defs>
+              ${renderPole(12, 4, 54)}
+              <g clip-path="url(#clip-red-wave)">
+                <rect x="10" y="2" width="88" height="46" fill="#dc2626"/>
+              </g>
+              ${renderClothShading('clip-red-wave', false)}
+            </svg>
+          </div>
+        `,
         meaning: 'Ernstig gevaar op de baan.',
         action: 'Stapvoets rijden (binnen 10 seconden), zelfde aandacht als bij geel.'
       },
@@ -871,16 +882,22 @@
         category: 'gevaar',
         badge: 'Stoppen buiten ideale lijn',
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <!-- Strakke vlag -->
-                    <path d="M 12 7 L 90 7 L 90 41 L 12 41 Z" fill="#b91c1c" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.3))"/>
-                    <path d="M 35 7 L 35 41" stroke="#ffffff" stroke-width="1" opacity="0.15" fill="none"/>
-                    <path d="M 65 7 L 65 41" stroke="#000000" stroke-width="1" opacity="0.12" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: `
+          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
+            <svg class="w-28 h-16" viewBox="0 0 104 60">
+              <defs>
+                <clipPath id="clip-red-flat">
+                  <polygon points="14,7 91,7 91,40 14,40"/>
+                </clipPath>
+              </defs>
+              ${renderPole(12, 4, 54)}
+              <g clip-path="url(#clip-red-flat)">
+                <rect x="10" y="2" width="88" height="46" fill="#b91c1c"/>
+              </g>
+              ${renderClothShading('clip-red-flat', false)}
+            </svg>
+          </div>
+        `,
         meaning: 'Baan/sessie stilgelegd bij ernstig gevaar.',
         action: 'Stoppen buiten ideale racelijn, alleen inhalen voor een veilige plek en afstand houden bij stilstaan.'
       },
@@ -890,26 +907,17 @@
         category: 'sessie',
         badge: 'Einde heat / race',
         badgeColor: 'bg-slate-700 text-white border-slate-500',
-        visual: `<div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-                  <svg class="w-24 h-16" viewBox="0 0 100 60">
-                    <!-- Stok -->
-                    <rect x="10" y="5" width="2.5" height="52" fill="#d97706" rx="1"/>
-                    <defs>
-                      <pattern id="checkered" width="10" height="10" patternUnits="userSpaceOnUse">
-                        <rect width="5" height="5" fill="#111827"/>
-                        <rect x="5" width="5" height="5" fill="#f8fafc"/>
-                        <rect y="5" width="5" height="5" fill="#f8fafc"/>
-                        <rect x="5" y="5" width="5" height="5" fill="#111827"/>
-                      </pattern>
-                    </defs>
-                    <!-- Golvend doek -->
-                    <path d="M 12 8 Q 32 4, 52 9 T 92 6 L 91 38 Q 71 41, 52 36 T 12 40 Z" fill="url(#checkered)" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))"/>
-                    <!-- Diepteschaduwen -->
-                    <path d="M 32 6 Q 34 20, 36 38" stroke="#000000" stroke-width="2" opacity="0.15" fill="none"/>
-                    <path d="M 52 9 Q 54 22, 56 38" stroke="#ffffff" stroke-width="2" opacity="0.2" fill="none"/>
-                    <path d="M 72 7 Q 74 21, 76 38" stroke="#000000" stroke-width="2" opacity="0.15" fill="none"/>
-                  </svg>
-                 </div>`,
+        visual: flagSvgWrapper('clip-checkered', `
+          <defs>
+            <pattern id="checker-pattern" width="12" height="12" patternUnits="userSpaceOnUse">
+              <rect width="6" height="6" fill="#18202c"/>
+              <rect x="6" width="6" height="6" fill="#f8fafc"/>
+              <rect y="6" width="6" height="6" fill="#f8fafc"/>
+              <rect x="6" y="6" width="6" height="6" fill="#18202c"/>
+            </pattern>
+          </defs>
+          <rect x="10" y="2" width="88" height="46" fill="url(#checker-pattern)"/>
+        `, true),
         meaning: 'Einde van de sessie, heat of race.',
         action: 'Rijd rustig uit en volg de aanwijzingen richting pit.'
       }
