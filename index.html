@@ -693,28 +693,6 @@
         `;
       }
 
-      if (mode === 'waving') {
-        return `
-          <linearGradient id="wave-light-${clipId}" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#000000" stop-opacity="${isDark ? '0.20' : '0.08'}"/>
-            <stop offset="22%" stop-color="#ffffff" stop-opacity="${isDark ? '0.14' : '0.24'}"/>
-            <stop offset="42%" stop-color="#000000" stop-opacity="${isDark ? '0.36' : '0.20'}"/>
-            <stop offset="68%" stop-color="#ffffff" stop-opacity="${isDark ? '0.16' : '0.26'}"/>
-            <stop offset="88%" stop-color="#000000" stop-opacity="${isDark ? '0.34' : '0.18'}"/>
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
-          </linearGradient>
-          <linearGradient id="fabric-ridge-${clipId}" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#000000" stop-opacity="0.16"/>
-            <stop offset="18%" stop-color="#ffffff" stop-opacity="0.20"/>
-            <stop offset="31%" stop-color="#000000" stop-opacity="0.22"/>
-            <stop offset="48%" stop-color="#ffffff" stop-opacity="0.17"/>
-            <stop offset="63%" stop-color="#000000" stop-opacity="0.25"/>
-            <stop offset="81%" stop-color="#ffffff" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
-          </linearGradient>
-        `;
-      }
-
       return `
         <linearGradient id="cloth-lighting-${clipId}" x1="0%" y1="0%" x2="100%" y2="18%">
           <stop offset="0%" stop-color="#000000" stop-opacity="${isDark ? '0.24' : '0.10'}"/>
@@ -750,21 +728,6 @@
         `;
       }
 
-      if (mode === 'waving') {
-        return `
-          <g clip-path="url(#${clipId})" pointer-events="none">
-            <rect x="10" y="0" width="90" height="50" fill="url(#wave-light-${clipId})"/>
-            <rect x="10" y="0" width="90" height="50" fill="url(#fabric-ridge-${clipId})" opacity="0.72"/>
-            <path d="M 24 7 Q 29 22, 24 40" stroke="#ffffff" stroke-width="1.1" opacity="0.34" fill="none"/>
-            <path d="M 34 5 Q 39 22, 34 41" stroke="#000000" stroke-width="2.8" opacity="0.23" fill="none"/>
-            <path d="M 47 7 Q 52 22, 47 39" stroke="#ffffff" stroke-width="1.4" opacity="0.28" fill="none"/>
-            <path d="M 60 5 Q 65 22, 60 40" stroke="#000000" stroke-width="2.8" opacity="0.22" fill="none"/>
-            <path d="M 75 6 Q 80 22, 75 39" stroke="#ffffff" stroke-width="1.4" opacity="0.30" fill="none"/>
-            <path d="M 88 5 Q 93 22, 88 39" stroke="#000000" stroke-width="2.6" opacity="0.20" fill="none"/>
-          </g>
-        `;
-      }
-
       return `
         <g clip-path="url(#${clipId})" pointer-events="none">
           <rect x="10" y="0" width="90" height="50" fill="url(#cloth-lighting-${clipId})"/>
@@ -786,9 +749,7 @@
     function flagSvgWrapper(clipId, contentSvg, isDark = false, mode = 'cloth') {
       const clothPath = mode === 'flat'
         ? "M 14 7 L 92 7 L 92 41 L 14 41 Z"
-        : mode === 'waving'
-          ? "M 14 11 Q 32 2, 50 11 T 92 7 L 90 38 Q 72 33, 54 41 T 14 42 Z"
-          : "M 14 8 Q 34 4, 54 9 T 92 7 L 91 38 Q 71 41, 52 36 T 14 40 Z";
+        : "M 14 8 Q 34 4, 54 9 T 92 7 L 91 38 Q 71 41, 52 36 T 14 40 Z";
 
       const flatHardware = mode === 'flat'
         ? `
@@ -913,7 +874,7 @@
         badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
         visual: flagSvgWrapper('clip-blue-wave', `
           <rect x="10" y="2" width="88" height="46" fill="#2563eb"/>
-        `, false, 'waving'),
+        `, false, 'cloth'),
         meaning: 'Snellere kart achter je.',
         action: 'Maak ruimte en laat deze voorbij gaan bij de eerstvolgende gelegenheid (bocht).'
       },
@@ -931,9 +892,9 @@
       },
       {
         id: 'groen-gele-v',
-        name: 'Groen met gele V',
+        name: 'Groen + gele V',
         category: 'sessie',
-        badge: 'Valse start (Rollende start)',
+        badge: 'Valse start',
         badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
         visual: flagSvgWrapper('clip-green-v', `
           <rect x="10" y="2" width="88" height="46" fill="#16a34a"/>
@@ -950,7 +911,7 @@
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
         visual: flagSvgWrapper('clip-yellow-wave', `
           <rect x="10" y="2" width="88" height="46" fill="#facc15"/>
-        `, false, 'waving'),
+        `, false, 'cloth'),
         meaning: 'Gevaar op de baan (Virtual safety car).',
         action: 'Niet inhalen, rustig rijden, afstand houden en hand omhoog naar marshal.'
       },
@@ -974,7 +935,7 @@
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
         visual: flagSvgWrapper('clip-red-wave', `
           <rect x="10" y="2" width="88" height="46" fill="#dc2626"/>
-        `, false, 'waving'),
+        `, false, 'cloth'),
         meaning: 'Ernstig gevaar op de baan.',
         action: 'Stapvoets rijden (binnen 10 seconden), zelfde aandacht als bij geel.'
       },
@@ -1021,8 +982,8 @@
           <div>
             ${flag.visual}
             <div class="flex items-center justify-between gap-2 mt-4 mb-2">
-              <h3 class="text-lg font-bold text-white">${flag.name}</h3>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${flag.badgeColor}">${flag.badge}</span>
+              <h3 class="text-lg font-bold text-white whitespace-nowrap">${flag.name}</h3>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded border shrink-0 whitespace-nowrap ${flag.badgeColor}">${flag.badge}</span>
             </div>
             <p class="text-slate-400 text-sm mb-3">${flag.meaning}</p>
           </div>
