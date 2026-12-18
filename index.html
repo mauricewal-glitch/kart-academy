@@ -666,7 +666,7 @@
 
   <script>
     // ==========================================
-    // HELPER: UNIFORME SVG-VLAGGEN (DEFS FIX)
+    // HELPER: SVG-VLAGGEN (ALLEEN 'flat' AANGEPAST)
     // ==========================================
     function renderPole(x = 12, y = 3, height = 66, idSuffix = 'main') {
       return `
@@ -685,10 +685,10 @@
     function renderClothDefs(clipId, mode = 'cloth', isDark = false) {
       if (mode === 'flat') {
         return `
-          <linearGradient id="flat-light-${clipId}" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="${isDark ? '0.06' : '0.10'}"/>
+          <linearGradient id="flat-light-${clipId}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="${isDark ? '0.12' : '0.16'}"/>
             <stop offset="50%" stop-color="#ffffff" stop-opacity="0.02"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="${isDark ? '0.22' : '0.14'}"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="${isDark ? '0.26' : '0.18'}"/>
           </linearGradient>
         `;
       }
@@ -739,11 +739,13 @@
       if (mode === 'flat') {
         return `
           <g clip-path="url(#${clipId})" pointer-events="none">
-            <rect x="10" y="2" width="88" height="46" fill="url(#flat-light-${clipId})"/>
-            <rect x="14" y="7" width="77" height="33" fill="none"
-                  stroke="${isDark ? '#cbd5e1' : '#ffffff'}"
-                  stroke-width="0.7"
-                  opacity="${isDark ? '0.28' : '0.14'}"/>
+            <rect x="14" y="7" width="78" height="34" fill="url(#flat-light-${clipId})"/>
+            <rect x="15.5" y="8.5" width="75" height="31" rx="1.5" fill="none"
+                  stroke="${isDark ? '#e2e8f0' : '#ffffff'}"
+                  stroke-width="1.1"
+                  opacity="${isDark ? '0.36' : '0.24'}"/>
+            <circle cx="17.5" cy="11" r="1.1" fill="#0f172a" opacity="0.55"/>
+            <circle cx="17.5" cy="36.5" r="1.1" fill="#0f172a" opacity="0.55"/>
           </g>
         `;
       }
@@ -783,10 +785,17 @@
 
     function flagSvgWrapper(clipId, contentSvg, isDark = false, mode = 'cloth') {
       const clothPath = mode === 'flat'
-        ? "M 14 7 L 91 7 L 91 40 L 14 40 Z"
+        ? "M 14 7 L 92 7 L 92 41 L 14 41 Z"
         : mode === 'waving'
           ? "M 14 11 Q 32 2, 50 11 T 92 7 L 90 38 Q 72 33, 54 41 T 14 42 Z"
           : "M 14 8 Q 34 4, 54 9 T 92 7 L 91 38 Q 71 41, 52 36 T 14 40 Z";
+
+      const flatHardware = mode === 'flat'
+        ? `
+          <rect x="13" y="6" width="3.2" height="36" rx="1.2" fill="#94a3b8" opacity="0.55"/>
+          <rect x="14" y="7" width="78" height="34" rx="1.5" fill="none" stroke="#cbd5e1" stroke-width="1.2" opacity="0.35"/>
+        `
+        : '';
 
       return `
         <div class="w-full h-32 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
@@ -806,6 +815,7 @@
                 ${contentSvg}
               </g>
               ${renderClothShading(clipId, mode, isDark)}
+              ${flatHardware}
             </g>
           </svg>
         </div>
@@ -865,7 +875,7 @@
           <rect x="24" y="2" width="11" height="46" fill="#facc15"/>
           <rect x="46" y="2" width="11" height="46" fill="#facc15"/>
           <rect x="68" y="2" width="11" height="46" fill="#facc15"/>
-        `, false, 'waving'),
+        `, false, 'cloth'),
         meaning: 'Verandering van grip (bijv. door weer/omstandigheden).',
         action: 'Wees alert op gewijzigde grip op het wegdek.'
       },
