@@ -666,7 +666,7 @@
 
   <script>
     // ==========================================
-    // HELPER: SVG-VLAGGEN (ALLEEN 'flat' AANGEPAST)
+    // HELPER: SVG-VLAGGEN (BADGE IN KADER)
     // ==========================================
     function renderPole(x = 12, y = 3, height = 66, idSuffix = 'main') {
       return `
@@ -746,7 +746,7 @@
       `;
     }
 
-    function flagSvgWrapper(clipId, contentSvg, isDark = false, mode = 'cloth') {
+    function flagSvgWrapper(clipId, contentSvg, isDark = false, mode = 'cloth', badgeText = '', badgeClass = '') {
       const clothPath = mode === 'flat'
         ? "M 14 7 L 92 7 L 92 41 L 14 41 Z"
         : "M 14 8 Q 34 4, 54 9 T 92 7 L 91 38 Q 71 41, 52 36 T 14 40 Z";
@@ -756,6 +756,10 @@
           <rect x="13" y="6" width="3.2" height="36" rx="1.2" fill="#94a3b8" opacity="0.55"/>
           <rect x="14" y="7" width="78" height="34" rx="1.5" fill="none" stroke="#cbd5e1" stroke-width="1.2" opacity="0.35"/>
         `
+        : '';
+
+      const badgeOverlay = badgeText
+        ? `<span class="absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded border backdrop-blur-sm whitespace-nowrap ${badgeClass}">${badgeText}</span>`
         : '';
 
       return `
@@ -779,6 +783,7 @@
               ${flatHardware}
             </g>
           </svg>
+          ${badgeOverlay}
         </div>
       `;
     }
@@ -792,11 +797,14 @@
         name: 'Zwart-Wit (niet geblokt)',
         category: 'rijder',
         badge: 'Waarschuwingssignaal',
-        badgeColor: 'bg-slate-700 text-slate-200 border-slate-600',
-        visual: flagSvgWrapper('clip-bw', `
+        badgeColor: 'bg-slate-900/85 text-slate-200 border-slate-500/60',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#f8fafc"/>
           <polygon points="12,5 94,5 12,43" fill="#18202c"/>
-        `, true, 'cloth'),
+        `,
+        isDark: true,
+        mode: 'cloth',
+        clipId: 'clip-bw',
         meaning: 'Waarschuwingssignaal voor rijgedrag.',
         action: 'Pas je rijgedrag direct aan; dit is een waarschuwingssignaal.'
       },
@@ -805,11 +813,14 @@
         name: 'Zwart met gele bol (meatball)',
         category: 'rijder',
         badge: 'Defect · Pit ≤ 3r',
-        badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: flagSvgWrapper('clip-meatball', `
+        badgeColor: 'bg-amber-950/85 text-amber-300 border-amber-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#1e2636"/>
           <circle cx="53" cy="23.5" r="10.5" fill="#facc15"/>
-        `, true, 'cloth'),
+        `,
+        isDark: true,
+        mode: 'cloth',
+        clipId: 'clip-meatball',
         meaning: 'Defect aan kart of rijder.',
         action: 'Rij naar de pit (binnen 3 ronden).'
       },
@@ -818,10 +829,13 @@
         name: 'Zwarte vlag',
         category: 'rijder',
         badge: 'Direct naar pit',
-        badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: flagSvgWrapper('clip-black', `
+        badgeColor: 'bg-red-950/85 text-red-300 border-red-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#1e2636"/>
-        `, true, 'cloth'),
+        `,
+        isDark: true,
+        mode: 'cloth',
+        clipId: 'clip-black',
         meaning: 'Directe oproep om de baan te verlaten; race kan klaar zijn.',
         action: 'Rij direct naar de pit (niet stoppen op de baan).'
       },
@@ -830,13 +844,16 @@
         name: 'Geel-rood gestreept',
         category: 'gevaar',
         badge: 'Verandering van grip',
-        badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: flagSvgWrapper('clip-yr', `
+        badgeColor: 'bg-amber-950/85 text-amber-300 border-amber-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#ef4444"/>
           <rect x="24" y="2" width="11" height="46" fill="#facc15"/>
           <rect x="46" y="2" width="11" height="46" fill="#facc15"/>
           <rect x="68" y="2" width="11" height="46" fill="#facc15"/>
-        `, false, 'cloth'),
+        `,
+        isDark: false,
+        mode: 'cloth',
+        clipId: 'clip-yr',
         meaning: 'Verandering van grip (bijv. door weer/omstandigheden).',
         action: 'Wees alert op gewijzigde grip op het wegdek.'
       },
@@ -845,10 +862,13 @@
         name: 'Witte vlag',
         category: 'gevaar',
         badge: 'Langzaam rijdend',
-        badgeColor: 'bg-slate-200/20 text-slate-200 border-slate-400/40',
-        visual: flagSvgWrapper('clip-white', `
+        badgeColor: 'bg-slate-900/85 text-slate-200 border-slate-400/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#f8fafc"/>
-        `, false, 'cloth'),
+        `,
+        isDark: false,
+        mode: 'cloth',
+        clipId: 'clip-white',
         meaning: 'Langzaam rijdend voertuig/kart op de baan.',
         action: 'Wees bedacht op een langzaam rijdende kart voor je.'
       },
@@ -857,12 +877,15 @@
         name: 'Blauw met rood kruis',
         category: 'rijder',
         badge: 'Je wordt gelapt → Pit',
-        badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: flagSvgWrapper('clip-blue-cross', `
+        badgeColor: 'bg-sky-950/85 text-sky-300 border-sky-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#2563eb"/>
           <line x1="12" y1="5" x2="94" y2="43" stroke="#dc2626" stroke-width="7.5"/>
           <line x1="94" y1="5" x2="12" y2="43" stroke="#dc2626" stroke-width="7.5"/>
-        `, false, 'cloth'),
+        `,
+        isDark: false,
+        mode: 'cloth',
+        clipId: 'clip-blue-cross',
         meaning: 'Je wordt gelapt / rijdt te traag.',
         action: 'Ga naar de pit (te traag).'
       },
@@ -871,10 +894,13 @@
         name: 'Zwaaiend blauw',
         category: 'sessie',
         badge: 'Ruimte maken',
-        badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: flagSvgWrapper('clip-blue-wave', `
+        badgeColor: 'bg-sky-950/85 text-sky-300 border-sky-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#2563eb"/>
-        `, false, 'cloth'),
+        `,
+        isDark: false,
+        mode: 'cloth',
+        clipId: 'clip-blue-wave',
         meaning: 'Snellere kart achter je.',
         action: 'Maak ruimte en laat deze voorbij gaan bij de eerstvolgende gelegenheid (bocht).'
       },
@@ -883,10 +909,13 @@
         name: 'Strak blauw',
         category: 'sessie',
         badge: 'Snellere kart komt aan',
-        badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: flagSvgWrapper('clip-blue-flat', `
+        badgeColor: 'bg-sky-950/85 text-sky-300 border-sky-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#1d4ed8"/>
-        `, false, 'flat'),
+        `,
+        isDark: false,
+        mode: 'flat',
+        clipId: 'clip-blue-flat',
         meaning: 'Er komt een snellere kart aan.',
         action: 'Je hoeft nog geen ruimte te maken; je mag ruimte maken.'
       },
@@ -895,11 +924,14 @@
         name: 'Groen + gele V',
         category: 'sessie',
         badge: 'Valse start',
-        badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-        visual: flagSvgWrapper('clip-green-v', `
+        badgeColor: 'bg-emerald-950/85 text-emerald-300 border-emerald-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#16a34a"/>
           <path d="M 41 12 L 51 34 L 55 34 L 65 12 L 59 12 L 53 26 L 47 12 Z" fill="#facc15"/>
-        `, false, 'cloth'),
+        `,
+        isDark: false,
+        mode: 'cloth',
+        clipId: 'clip-green-v',
         meaning: 'Valse start bij een rollende start.',
         action: 'Nieuwe formatieronde.'
       },
@@ -908,10 +940,13 @@
         name: 'Zwaaiend geel',
         category: 'gevaar',
         badge: 'Gevaar · Niet inhalen',
-        badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: flagSvgWrapper('clip-yellow-wave', `
+        badgeColor: 'bg-amber-950/85 text-amber-300 border-amber-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#facc15"/>
-        `, false, 'cloth'),
+        `,
+        isDark: false,
+        mode: 'cloth',
+        clipId: 'clip-yellow-wave',
         meaning: 'Gevaar op de baan (Virtual safety car).',
         action: 'Niet inhalen, rustig rijden, afstand houden en hand omhoog naar marshal.'
       },
@@ -920,10 +955,13 @@
         name: 'Strak geel',
         category: 'gevaar',
         badge: 'Slow procedure',
-        badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: flagSvgWrapper('clip-yellow-flat', `
+        badgeColor: 'bg-amber-950/85 text-amber-300 border-amber-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#eab308"/>
-        `, false, 'flat'),
+        `,
+        isDark: false,
+        mode: 'flat',
+        clipId: 'clip-yellow-flat',
         meaning: 'Slow procedure (net als safety car) om ruimte te maken voor marshals.',
         action: 'Rijd dicht bij elkaar om ruimte te maken voor marshals; inhalen pas na groene vlag.'
       },
@@ -932,10 +970,13 @@
         name: 'Zwaaiend rood',
         category: 'gevaar',
         badge: 'Ernstig gevaar · ≤ 10 sec',
-        badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: flagSvgWrapper('clip-red-wave', `
+        badgeColor: 'bg-red-950/85 text-red-300 border-red-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#dc2626"/>
-        `, false, 'cloth'),
+        `,
+        isDark: false,
+        mode: 'cloth',
+        clipId: 'clip-red-wave',
         meaning: 'Ernstig gevaar op de baan.',
         action: 'Stapvoets rijden (binnen 10 seconden), zelfde aandacht als bij geel.'
       },
@@ -944,10 +985,13 @@
         name: 'Strak rood',
         category: 'gevaar',
         badge: 'Stoppen buiten ideale lijn',
-        badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: flagSvgWrapper('clip-red-flat', `
+        badgeColor: 'bg-red-950/85 text-red-300 border-red-500/50',
+        contentSvg: `
           <rect x="10" y="2" width="88" height="46" fill="#b91c1c"/>
-        `, false, 'flat'),
+        `,
+        isDark: false,
+        mode: 'flat',
+        clipId: 'clip-red-flat',
         meaning: 'Baan/sessie stilgelegd bij ernstig gevaar.',
         action: 'Stoppen buiten ideale racelijn, alleen inhalen voor een veilige plek en afstand houden bij stilstaan.'
       },
@@ -956,8 +1000,8 @@
         name: 'Zwart-Wit Geblokt',
         category: 'sessie',
         badge: 'Einde heat / race',
-        badgeColor: 'bg-slate-700 text-white border-slate-500',
-        visual: flagSvgWrapper('clip-checkered', `
+        badgeColor: 'bg-slate-900/85 text-white border-slate-500/60',
+        contentSvg: `
           <defs>
             <pattern id="checker-pattern" width="12" height="12" patternUnits="userSpaceOnUse">
               <rect width="6" height="6" fill="#18202c"/>
@@ -967,7 +1011,10 @@
             </pattern>
           </defs>
           <rect x="10" y="2" width="88" height="46" fill="url(#checker-pattern)"/>
-        `, true, 'cloth'),
+        `,
+        isDark: true,
+        mode: 'cloth',
+        clipId: 'clip-checkered',
         meaning: 'Einde van de sessie, heat of race.',
         action: 'Rijd rustig uit en volg de aanwijzingen richting pit.'
       }
@@ -980,11 +1027,8 @@
       grid.innerHTML = filtered.map(flag => `
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between card-hover">
           <div>
-            ${flag.visual}
-            <div class="flex items-center justify-between gap-2 mt-4 mb-2">
-              <h3 class="text-base sm:text-lg font-bold text-white min-w-0 truncate">${flag.name}</h3>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded border shrink-0 whitespace-nowrap ${flag.badgeColor}">${flag.badge}</span>
-            </div>
+            ${flagSvgWrapper(flag.clipId, flag.contentSvg, flag.isDark, flag.mode, flag.badge, flag.badgeColor)}
+            <h3 class="text-lg font-bold text-white mt-4 mb-2">${flag.name}</h3>
             <p class="text-slate-400 text-sm mb-3">${flag.meaning}</p>
           </div>
           <div class="bg-slate-950 border border-slate-800/90 rounded-xl p-3 text-xs text-slate-300">
