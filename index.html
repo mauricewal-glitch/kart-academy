@@ -274,10 +274,8 @@
 
           <div class="relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden flex-1 min-h-[320px] flex items-center justify-center p-2">
             <svg viewBox="0 0 600 400" class="w-full h-full max-h-[380px] select-none">
-              <!-- Gras / Uitloop -->
               <rect width="600" height="400" fill="#0b1322" />
 
-              <!-- Grid lijnen subtiel -->
               <g stroke="#1e293b" stroke-width="0.5" opacity="0.5">
                 <line x1="0" y1="100" x2="600" y2="100" />
                 <line x1="0" y1="200" x2="600" y2="200" />
@@ -287,17 +285,14 @@
                 <line x1="450" y1="0" x2="450" y2="400" />
               </g>
 
-              <!-- Asfalt Baan (U-bocht / Haarspeld) -->
               <path d="M 70 340 L 70 150 C 70 50, 480 50, 480 150 L 480 340"
                     fill="none" stroke="#334155" stroke-width="115" stroke-linecap="butt" />
               <path d="M 70 340 L 70 150 C 70 50, 480 50, 480 150 L 480 340"
                     fill="none" stroke="#1e293b" stroke-width="107" stroke-linecap="butt" />
 
-              <!-- Rubber spoor -->
               <path d="M 35 340 L 35 150 C 35 75, 275 95, 275 102 C 275 95, 515 75, 515 150 L 515 340"
                     fill="none" stroke="#0f172a" stroke-width="26" opacity="0.65" />
 
-              <!-- Kerbstones (Rood/Wit) -->
               <path d="M 14 290 L 14 190" stroke="#ef4444" stroke-width="6" stroke-dasharray="10,10" />
               <path d="M 14 290 L 14 190" stroke="#ffffff" stroke-width="6" stroke-dasharray="10,10" stroke-dashoffset="10" />
 
@@ -307,18 +302,15 @@
               <path d="M 536 190 L 536 310" stroke="#ef4444" stroke-width="6" stroke-dasharray="10,10" />
               <path d="M 536 190 L 536 310" stroke="#ffffff" stroke-width="6" stroke-dasharray="10,10" stroke-dashoffset="10" />
 
-              <!-- Rijrichting pijlen op asfalt -->
               <text x="70" y="325" fill="#64748b" font-size="14" font-weight="bold" text-anchor="middle">▲</text>
               <text x="480" y="325" fill="#64748b" font-size="14" font-weight="bold" text-anchor="middle">▼</text>
 
-              <!-- DROGE IDEALE LIJN -->
               <g id="svg-dry-line">
                 <path d="M 35 310 L 35 215" fill="none" stroke="#ef4444" stroke-width="8" opacity="0.45" stroke-linecap="round" />
                 <path d="M 35 340 L 35 210 C 35 120, 195 102, 275 102 C 355 102, 515 120, 515 220 L 515 340"
                       fill="none" stroke="#10b981" stroke-width="4.5" stroke-dasharray="8,4" />
               </g>
 
-              <!-- REGENLIJN (verborgen standaard) -->
               <g id="svg-wet-line" class="hidden">
                 <path d="M 95 340 L 95 175 C 95 65, 455 65, 455 175 L 455 340"
                       fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-dasharray="8,4" />
@@ -327,7 +319,6 @@
                 </text>
               </g>
 
-              <!-- Interactieve Punten (1 t/m 4) -->
               <g onclick="selectPhase(1)" class="cursor-pointer">
                 <circle cx="35" cy="255" r="16" fill="#ef4444" opacity="0.3" class="animate-pulse-ring" />
                 <circle id="pt-1" cx="35" cy="255" r="12" fill="#ef4444" stroke="#ffffff" stroke-width="2" />
@@ -365,9 +356,7 @@
             </div>
           </div>
 
-          <div id="phase-detail-box" class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex-1 flex flex-col justify-center">
-            <!-- Dynamisch ingevuld -->
-          </div>
+          <div id="phase-detail-box" class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex-1 flex flex-col justify-center"></div>
 
           <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4">
             <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">💡 Gouden Regel</div>
@@ -577,15 +566,13 @@
         <button onclick="closeQuizModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
       </div>
 
-      <div id="quiz-body">
-        <!-- Gevuld via JS -->
-      </div>
+      <div id="quiz-body"></div>
     </div>
   </div>
 
   <script>
-// ==========================================
-    // HELPER: VERFIJNDE 3D-STOF VLAGGEN (SVG)
+    // ==========================================
+    // HELPER: REALISTISCHE SVG-VLAGGEN (WAVING / FLAT / CLOTH)
     // ==========================================
     function renderPole(x = 12, y = 3, height = 56, idSuffix = 'main') {
       return `
@@ -603,39 +590,76 @@
       `;
     }
 
-    function renderClothShading(clipId, isDark = false) {
+    function renderClothShading(clipId, mode = 'cloth', isDark = false) {
+      if (mode === 'flat') {
+        return `
+          <g clip-path="url(#${clipId})" pointer-events="none">
+            <linearGradient id="flat-light-${clipId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="${isDark ? '0.06' : '0.10'}"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.02"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="${isDark ? '0.22' : '0.14'}"/>
+            </linearGradient>
+            <rect x="10" y="2" width="88" height="46" fill="url(#flat-light-${clipId})"/>
+            <rect x="14" y="7" width="77" height="33" fill="none"
+                  stroke="${isDark ? '#cbd5e1' : '#ffffff'}"
+                  stroke-width="0.7"
+                  opacity="${isDark ? '0.28' : '0.14'}"/>
+          </g>
+        `;
+      }
+
+      if (mode === 'waving') {
+        return `
+          <g clip-path="url(#${clipId})" pointer-events="none">
+            <linearGradient id="wave-light-${clipId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#000000" stop-opacity="${isDark ? '0.20' : '0.08'}"/>
+              <stop offset="22%" stop-color="#ffffff" stop-opacity="${isDark ? '0.14' : '0.24'}"/>
+              <stop offset="42%" stop-color="#000000" stop-opacity="${isDark ? '0.36' : '0.20'}"/>
+              <stop offset="68%" stop-color="#ffffff" stop-opacity="${isDark ? '0.16' : '0.26'}"/>
+              <stop offset="88%" stop-color="#000000" stop-opacity="${isDark ? '0.34' : '0.18'}"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+            </linearGradient>
+            <rect x="10" y="0" width="90" height="50" fill="url(#wave-light-${clipId})"/>
+
+            <path d="M 32 6 Q 35 22, 32 39" stroke="#ffffff" stroke-width="2.2" opacity="${isDark ? '0.16' : '0.25'}" fill="none" stroke-linecap="round"/>
+            <path d="M 42 5 Q 45 22, 42 40" stroke="#000000" stroke-width="2.6" opacity="${isDark ? '0.38' : '0.16'}" fill="none" stroke-linecap="round"/>
+            <path d="M 68 6 Q 71 22, 68 39" stroke="#ffffff" stroke-width="2.2" opacity="${isDark ? '0.16' : '0.25'}" fill="none" stroke-linecap="round"/>
+            <path d="M 88 5 Q 91 22, 88 39" stroke="#000000" stroke-width="2.4" opacity="${isDark ? '0.35' : '0.15'}" fill="none" stroke-linecap="round"/>
+          </g>
+        `;
+      }
+
       return `
         <g clip-path="url(#${clipId})" pointer-events="none">
           <linearGradient id="cloth-lighting-${clipId}" x1="0%" y1="0%" x2="100%" y2="18%">
-            <stop offset="0%" stop-color="#000000" stop-opacity="${isDark ? '0.28' : '0.12'}"/>
-            <stop offset="18%" stop-color="#ffffff" stop-opacity="${isDark ? '0.12' : '0.22'}"/>
-            <stop offset="36%" stop-color="#000000" stop-opacity="${isDark ? '0.42' : '0.24'}"/>
-            <stop offset="56%" stop-color="#ffffff" stop-opacity="${isDark ? '0.18' : '0.28'}"/>
-            <stop offset="78%" stop-color="#000000" stop-opacity="${isDark ? '0.40' : '0.22'}"/>
-            <stop offset="94%" stop-color="#ffffff" stop-opacity="${isDark ? '0.10' : '0.16'}"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="${isDark ? '0.22' : '0.10'}"/>
+            <stop offset="0%" stop-color="#000000" stop-opacity="${isDark ? '0.24' : '0.10'}"/>
+            <stop offset="22%" stop-color="#ffffff" stop-opacity="${isDark ? '0.10' : '0.18'}"/>
+            <stop offset="48%" stop-color="#000000" stop-opacity="${isDark ? '0.32' : '0.16'}"/>
+            <stop offset="75%" stop-color="#ffffff" stop-opacity="${isDark ? '0.12' : '0.20'}"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="${isDark ? '0.24' : '0.12'}"/>
           </linearGradient>
           <rect x="10" y="0" width="90" height="50" fill="url(#cloth-lighting-${clipId})"/>
 
-          <!-- Diepe schaduwplooien -->
-          <path d="M 27 5 Q 31 23, 25 43" stroke="#000000" stroke-width="3.2" opacity="${isDark ? '0.50' : '0.18'}" fill="none" stroke-linecap="round"/>
-          <path d="M 32 5 Q 36 23, 30 43" stroke="#ffffff" stroke-width="1.8" opacity="${isDark ? '0.16' : '0.28'}" fill="none" stroke-linecap="round"/>
-          <path d="M 52 7 Q 56 24, 50 41" stroke="#000000" stroke-width="3.0" opacity="${isDark ? '0.48' : '0.18'}" fill="none" stroke-linecap="round"/>
-          <path d="M 57 7 Q 61 24, 55 41" stroke="#ffffff" stroke-width="1.8" opacity="${isDark ? '0.18' : '0.30'}" fill="none" stroke-linecap="round"/>
-          <path d="M 76 6 Q 80 23, 74 41" stroke="#000000" stroke-width="2.8" opacity="${isDark ? '0.45' : '0.16'}" fill="none" stroke-linecap="round"/>
+          <path d="M 30 7 Q 33 23, 30 39" stroke="#000000" stroke-width="2.2" opacity="${isDark ? '0.34' : '0.13'}" fill="none" stroke-linecap="round"/>
+          <path d="M 54 8 Q 57 24, 54 38" stroke="#000000" stroke-width="2.0" opacity="${isDark ? '0.32' : '0.12'}" fill="none" stroke-linecap="round"/>
+          <path d="M 75 7 Q 78 23, 75 39" stroke="#000000" stroke-width="2.0" opacity="${isDark ? '0.32' : '0.12'}" fill="none" stroke-linecap="round"/>
 
-          <!-- Zachte lichte rand voor contrast op donkere achtergrond -->
-          <path d="M 14 7 Q 32 2, 52 8 T 93 6 L 91 39 Q 72 43, 52 37 T 14 42 Z"
+          <path d="M 14 8 Q 34 4, 54 9 T 92 7 L 91 38 Q 71 41, 52 36 T 14 40 Z"
                 fill="none"
                 stroke="${isDark ? '#cbd5e1' : '#ffffff'}"
-                stroke-width="${isDark ? '1.1' : '0.6'}"
-                opacity="${isDark ? '0.45' : '0.22'}"/>
+                stroke-width="${isDark ? '1.0' : '0.5'}"
+                opacity="${isDark ? '0.35' : '0.18'}"/>
         </g>
       `;
     }
 
-    function flagSvgWrapper(clipId, contentSvg, isDark = false) {
-      const clothPath = "M 14 7 Q 32 2, 52 8 T 93 6 L 91 39 Q 72 43, 52 37 T 14 42 Z";
+    function flagSvgWrapper(clipId, contentSvg, isDark = false, mode = 'cloth') {
+      const clothPath = mode === 'flat'
+        ? "M 14 7 L 91 7 L 91 40 L 14 40 Z"
+        : mode === 'waving'
+          ? "M 14 11 Q 32 2, 50 11 T 92 7 L 90 38 Q 72 33, 54 41 T 14 42 Z"
+          : "M 14 8 Q 34 4, 54 9 T 92 7 L 91 38 Q 71 41, 52 36 T 14 40 Z";
+
       return `
         <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
           <svg class="w-32 h-20" viewBox="0 0 104 60">
@@ -644,7 +668,7 @@
                 <path d="${clothPath}"/>
               </clipPath>
               <filter id="shadow-${clipId}" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="4" stdDeviation="2.8" flood-color="#000000" flood-opacity="0.6"/>
+                <feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.55"/>
               </filter>
             </defs>
             ${renderPole(12, 3, 56, clipId)}
@@ -652,13 +676,13 @@
               <g clip-path="url(#${clipId})">
                 ${contentSvg}
               </g>
-              ${renderClothShading(clipId, isDark)}
+              ${renderClothShading(clipId, mode, isDark)}
             </g>
           </svg>
         </div>
       `;
     }
-    
+
     // ==========================================
     // DATA: VLAGGEN (14 KARTLESVLAGGEN)
     // ==========================================
@@ -672,7 +696,7 @@
         visual: flagSvgWrapper('clip-bw', `
           <rect x="10" y="2" width="88" height="46" fill="#f8fafc"/>
           <polygon points="12,5 94,5 12,43" fill="#18202c"/>
-        `, true),
+        `, true, 'cloth'),
         meaning: 'Waarschuwingssignaal voor rijgedrag.',
         action: 'Pas je rijgedrag direct aan; dit is een waarschuwingssignaal.'
       },
@@ -685,7 +709,7 @@
         visual: flagSvgWrapper('clip-meatball', `
           <rect x="10" y="2" width="88" height="46" fill="#1e2636"/>
           <circle cx="53" cy="23.5" r="10.5" fill="#facc15"/>
-        `, true),
+        `, true, 'cloth'),
         meaning: 'Defect aan kart of rijder.',
         action: 'Rij naar de pit (binnen 3 ronden).'
       },
@@ -697,7 +721,7 @@
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
         visual: flagSvgWrapper('clip-black', `
           <rect x="10" y="2" width="88" height="46" fill="#1e2636"/>
-        `, true),
+        `, true, 'cloth'),
         meaning: 'Directe oproep om de baan te verlaten; race kan klaar zijn.',
         action: 'Rij direct naar de pit (niet stoppen op de baan).'
       },
@@ -712,7 +736,7 @@
           <rect x="24" y="2" width="11" height="46" fill="#facc15"/>
           <rect x="46" y="2" width="11" height="46" fill="#facc15"/>
           <rect x="68" y="2" width="11" height="46" fill="#facc15"/>
-        `, false),
+        `, false, 'cloth'),
         meaning: 'Verandering van grip (bijv. door weer/omstandigheden).',
         action: 'Wees alert op gewijzigde grip op het wegdek.'
       },
@@ -724,7 +748,7 @@
         badgeColor: 'bg-slate-200/20 text-slate-200 border-slate-400/40',
         visual: flagSvgWrapper('clip-white', `
           <rect x="10" y="2" width="88" height="46" fill="#f8fafc"/>
-        `, false),
+        `, false, 'cloth'),
         meaning: 'Langzaam rijdend voertuig/kart op de baan.',
         action: 'Wees bedacht op een langzaam rijdende kart voor je.'
       },
@@ -738,7 +762,7 @@
           <rect x="10" y="2" width="88" height="46" fill="#2563eb"/>
           <line x1="12" y1="5" x2="94" y2="43" stroke="#dc2626" stroke-width="7.5"/>
           <line x1="94" y1="5" x2="12" y2="43" stroke="#dc2626" stroke-width="7.5"/>
-        `, false),
+        `, false, 'cloth'),
         meaning: 'Je wordt gelapt / rijdt te traag.',
         action: 'Ga naar de pit (te traag).'
       },
@@ -748,22 +772,9 @@
         category: 'sessie',
         badge: 'Ruimte maken',
         badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: `
-          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-            <svg class="w-28 h-16" viewBox="0 0 104 60">
-              <defs>
-                <clipPath id="clip-blue-wave">
-                  <path d="M 14 11 Q 32 2, 50 11 T 92 7 L 90 38 Q 72 33, 54 41 T 14 42 Z"/>
-                </clipPath>
-              </defs>
-              ${renderPole(12, 4, 54)}
-              <g clip-path="url(#clip-blue-wave)">
-                <rect x="10" y="2" width="88" height="46" fill="#2563eb"/>
-              </g>
-              ${renderClothShading('clip-blue-wave', false)}
-            </svg>
-          </div>
-        `,
+        visual: flagSvgWrapper('clip-blue-wave', `
+          <rect x="10" y="2" width="88" height="46" fill="#2563eb"/>
+        `, false, 'waving'),
         meaning: 'Snellere kart achter je.',
         action: 'Maak ruimte en laat deze voorbij gaan bij de eerstvolgende gelegenheid (bocht).'
       },
@@ -773,22 +784,9 @@
         category: 'sessie',
         badge: 'Snellere kart komt aan',
         badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
-        visual: `
-          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-            <svg class="w-28 h-16" viewBox="0 0 104 60">
-              <defs>
-                <clipPath id="clip-blue-flat">
-                  <polygon points="14,7 91,7 91,40 14,40"/>
-                </clipPath>
-              </defs>
-              ${renderPole(12, 4, 54)}
-              <g clip-path="url(#clip-blue-flat)">
-                <rect x="10" y="2" width="88" height="46" fill="#1d4ed8"/>
-              </g>
-              ${renderClothShading('clip-blue-flat', false)}
-            </svg>
-          </div>
-        `,
+        visual: flagSvgWrapper('clip-blue-flat', `
+          <rect x="10" y="2" width="88" height="46" fill="#1d4ed8"/>
+        `, false, 'flat'),
         meaning: 'Er komt een snellere kart aan.',
         action: 'Je hoeft nog geen ruimte te maken; je mag ruimte maken.'
       },
@@ -801,32 +799,19 @@
         visual: flagSvgWrapper('clip-green-v', `
           <rect x="10" y="2" width="88" height="46" fill="#16a34a"/>
           <path d="M 41 12 L 51 34 L 55 34 L 65 12 L 59 12 L 53 26 L 47 12 Z" fill="#facc15"/>
-        `, false),
+        `, false, 'cloth'),
         meaning: 'Valse start bij een rollende start.',
         action: 'Nieuwe formatieronde.'
       },
       {
         id: 'geel-zwaaiend',
-        name: 'Zwaaiend geel (VSC)',
+        name: 'Zwaaiend geel',
         category: 'gevaar',
         badge: 'Gevaar · Niet inhalen',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `
-          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-            <svg class="w-28 h-16" viewBox="0 0 104 60">
-              <defs>
-                <clipPath id="clip-yellow-wave">
-                  <path d="M 14 11 Q 32 2, 50 11 T 92 7 L 90 38 Q 72 33, 54 41 T 14 42 Z"/>
-                </clipPath>
-              </defs>
-              ${renderPole(12, 4, 54)}
-              <g clip-path="url(#clip-yellow-wave)">
-                <rect x="10" y="2" width="88" height="46" fill="#facc15"/>
-              </g>
-              ${renderClothShading('clip-yellow-wave', false)}
-            </svg>
-          </div>
-        `,
+        visual: flagSvgWrapper('clip-yellow-wave', `
+          <rect x="10" y="2" width="88" height="46" fill="#facc15"/>
+        `, false, 'waving'),
         meaning: 'Gevaar op de baan (Virtual safety car).',
         action: 'Niet inhalen, rustig rijden, afstand houden en hand omhoog naar marshal.'
       },
@@ -836,22 +821,9 @@
         category: 'gevaar',
         badge: 'Slow procedure',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
-        visual: `
-          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-            <svg class="w-28 h-16" viewBox="0 0 104 60">
-              <defs>
-                <clipPath id="clip-yellow-flat">
-                  <polygon points="14,7 91,7 91,40 14,40"/>
-                </clipPath>
-              </defs>
-              ${renderPole(12, 4, 54)}
-              <g clip-path="url(#clip-yellow-flat)">
-                <rect x="10" y="2" width="88" height="46" fill="#eab308"/>
-              </g>
-              ${renderClothShading('clip-yellow-flat', false)}
-            </svg>
-          </div>
-        `,
+        visual: flagSvgWrapper('clip-yellow-flat', `
+          <rect x="10" y="2" width="88" height="46" fill="#eab308"/>
+        `, false, 'flat'),
         meaning: 'Slow procedure (net als safety car) om ruimte te maken voor marshals.',
         action: 'Rijd dicht bij elkaar om ruimte te maken voor marshals; inhalen pas na groene vlag.'
       },
@@ -861,22 +833,9 @@
         category: 'gevaar',
         badge: 'Ernstig gevaar · ≤ 10 sec',
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: `
-          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-            <svg class="w-28 h-16" viewBox="0 0 104 60">
-              <defs>
-                <clipPath id="clip-red-wave">
-                  <path d="M 14 11 Q 32 2, 50 11 T 92 7 L 90 38 Q 72 33, 54 41 T 14 42 Z"/>
-                </clipPath>
-              </defs>
-              ${renderPole(12, 4, 54)}
-              <g clip-path="url(#clip-red-wave)">
-                <rect x="10" y="2" width="88" height="46" fill="#dc2626"/>
-              </g>
-              ${renderClothShading('clip-red-wave', false)}
-            </svg>
-          </div>
-        `,
+        visual: flagSvgWrapper('clip-red-wave', `
+          <rect x="10" y="2" width="88" height="46" fill="#dc2626"/>
+        `, false, 'waving'),
         meaning: 'Ernstig gevaar op de baan.',
         action: 'Stapvoets rijden (binnen 10 seconden), zelfde aandacht als bij geel.'
       },
@@ -886,22 +845,9 @@
         category: 'gevaar',
         badge: 'Stoppen buiten ideale lijn',
         badgeColor: 'bg-red-500/20 text-red-400 border-red-500/30',
-        visual: `
-          <div class="w-full h-24 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center relative overflow-hidden">
-            <svg class="w-28 h-16" viewBox="0 0 104 60">
-              <defs>
-                <clipPath id="clip-red-flat">
-                  <polygon points="14,7 91,7 91,40 14,40"/>
-                </clipPath>
-              </defs>
-              ${renderPole(12, 4, 54)}
-              <g clip-path="url(#clip-red-flat)">
-                <rect x="10" y="2" width="88" height="46" fill="#b91c1c"/>
-              </g>
-              ${renderClothShading('clip-red-flat', false)}
-            </svg>
-          </div>
-        `,
+        visual: flagSvgWrapper('clip-red-flat', `
+          <rect x="10" y="2" width="88" height="46" fill="#b91c1c"/>
+        `, false, 'flat'),
         meaning: 'Baan/sessie stilgelegd bij ernstig gevaar.',
         action: 'Stoppen buiten ideale racelijn, alleen inhalen voor een veilige plek en afstand houden bij stilstaan.'
       },
@@ -921,7 +867,7 @@
             </pattern>
           </defs>
           <rect x="10" y="2" width="88" height="46" fill="url(#checker-pattern)"/>
-        `, true),
+        `, true, 'cloth'),
         meaning: 'Einde van de sessie, heat of race.',
         action: 'Rijd rustig uit en volg de aanwijzingen richting pit.'
       }
