@@ -804,7 +804,7 @@
         id: 'meatball',
         name: 'Zwart met gele bol (meatball)',
         category: 'rijder',
-        badge: 'Defect → Pit (≤ 3 ronden)',
+        badge: 'Defect · Pit ≤ 3r',
         badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
         visual: flagSvgWrapper('clip-meatball', `
           <rect x="10" y="2" width="88" height="46" fill="#1e2636"/>
@@ -982,7 +982,7 @@
           <div>
             ${flag.visual}
             <div class="flex items-center justify-between gap-2 mt-4 mb-2">
-              <h3 class="text-lg font-bold text-white whitespace-nowrap">${flag.name}</h3>
+              <h3 class="text-base sm:text-lg font-bold text-white min-w-0 truncate">${flag.name}</h3>
               <span class="text-[11px] font-bold px-2 py-0.5 rounded border shrink-0 whitespace-nowrap ${flag.badgeColor}">${flag.badge}</span>
             </div>
             <p class="text-slate-400 text-sm mb-3">${flag.meaning}</p>
