@@ -9,7 +9,7 @@
   "theme_color": "#090d16",
   "icons": [
     {
-      "src": "https://mauricewal-glitch.github.io/kart-academy/icon-512.png",
+      "src": "/kart-academy/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
