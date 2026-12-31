@@ -7,7 +7,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-512.png" />
-  <title>KartAcademy — Regels, Vlaggen, Inhalen, Ideale Lijn & Tips</title>
+  <title>KartAcademy — KWM Racing · Van der Ende Racing Inn</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
@@ -70,11 +70,12 @@
           K
         </div>
         <div>
-          <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+          <h1 class="text-xl font-extrabold tracking-tight text-white flex flex-wrap items-center gap-2">
             KartAcademy
-            <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-red-400 border border-slate-700">Kartles</span>
+            <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-red-400 border border-slate-700">KWM Racing</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-950 text-slate-300 border border-slate-700">Van der Ende</span>
           </h1>
-          <p class="text-xs text-slate-400">Vlaggen, Inhalen, Ideale Lijn & Rijtechniek</p>
+          <p class="text-xs text-slate-400">Baankennis VdE · Vlaggen, Inhalen, Ideale Lijn & Rijtechniek</p>
         </div>
       </div>
 
@@ -83,6 +84,9 @@
         <nav class="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800" role="tablist" aria-label="Onderdelen">
           <button type="button" role="tab" aria-selected="true" aria-controls="sec-vlaggen" onclick="switchTab('vlaggen')" id="tab-vlaggen" class="tab-btn tab-active px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
             <span>🏁</span> Vlaggen
+          </button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="sec-baan" onclick="switchTab('baan')" id="tab-baan" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
+            <span>🗺️</span> Baan (VdE)
           </button>
           <button type="button" role="tab" aria-selected="false" aria-controls="sec-inhalen" onclick="switchTab('inhalen')" id="tab-inhalen" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
             <span>⚡</span> Inhalen
@@ -120,7 +124,7 @@
     <section id="sec-vlaggen" class="space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-6">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-red-400">Veiligheid & Baancommissarissen</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-red-400">KWM Racing · Van der Ende Racing Inn</span>
           <h2 class="text-3xl font-extrabold text-white mt-1">Kartvlaggen uit de Kartles</h2>
           <p class="text-slate-400 mt-1 max-w-2xl">
             Let op het verschil tussen een <strong>strak</strong> gehouden vlag en een <strong>zwaaiende</strong> vlag, of specifieke symbolen zoals de gele bol, het rode kruis of de gele V. Sommige interpretaties (zoals tijden bij rood) zijn les-specifiek.
@@ -147,7 +151,7 @@
       <!-- Basisregels op de baan -->
       <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 mt-8">
         <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
-          <span>⚖️</span> Gouden Basisregels op de Kartbaan
+          <span>⚖️</span> Gouden Basisregels bij KWM Racing / Van der Ende
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div class="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl">
@@ -179,11 +183,81 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SECTIE 2: INHALEN IN STAPPEN (KARTLES)     -->
+    <!-- SECTIE 2: BAANLAYOUT VAN DER ENDE          -->
+    <!-- ========================================== -->
+    <section id="sec-baan" class="hidden space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-red-400">Nieuweweg 57K · Poeldijk</span>
+          <h2 class="text-3xl font-extrabold text-white mt-1">Baanlayout Van der Ende Racing Inn</h2>
+          <p class="text-slate-400 mt-1 max-w-2xl">
+            Plattegrond voor briefings en nabesprekingen van <strong>KWM Racing</strong>: verdieping, bruggen, pit-in/pit-uit, start/finish en technische bochten.
+          </p>
+        </div>
+        <button type="button" onclick="openTrackLightbox()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold rounded-xl text-sm transition flex items-center gap-2 self-start md:self-auto">
+          <span>🔍</span> Volledig scherm
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Baanplattegrond</span>
+            <span class="text-[11px] font-mono-code text-slate-400">vde-baan-layout.jpg</span>
+          </div>
+          <div class="relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden flex items-center justify-center min-h-[400px]">
+            <img
+              src="vde-baan-layout.jpg"
+              alt="Baanlayout Van der Ende Racing Inn in Poeldijk"
+              class="w-full h-auto max-h-[680px] object-contain cursor-zoom-in"
+              onclick="openTrackLightbox()"
+              onerror="this.classList.add('hidden'); document.getElementById('vde-img-fallback').classList.remove('hidden');"
+            />
+            <div id="vde-img-fallback" class="hidden p-6 text-center space-y-2">
+              <p class="text-sm font-bold text-amber-300">Afbeelding nog niet gevonden in de map</p>
+              <p class="text-xs text-slate-400 max-w-md mx-auto">
+                Plaats de plattegrond als <code class="text-slate-200">vde-baan-layout.jpg</code> naast <code class="text-slate-200">index.html</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">KWM Briefingpunten</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="selectVdeZone('verdieping')" id="vde-btn-verdieping" class="vde-zone-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-red-600 text-white text-left transition">
+                🌉 Verdieping & Bruggen
+              </button>
+              <button type="button" onclick="selectVdeZone('pit')" id="vde-btn-pit" class="vde-zone-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white text-left transition">
+                🛠️ Pit In / Pits / Pit Uit
+              </button>
+              <button type="button" onclick="selectVdeZone('start')" id="vde-btn-start" class="vde-zone-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white text-left transition">
+                🏁 Start / Finish & Podium
+              </button>
+              <button type="button" onclick="selectVdeZone('technisch')" id="vde-btn-technisch" class="vde-zone-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white text-left transition">
+                🌀 Technische S-secties
+              </button>
+            </div>
+            <div id="vde-zone-detail" class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2"></div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2 text-xs text-slate-300">
+            <h3 class="text-sm font-bold text-white mb-1">📋 Aandachtspunten KWM Racing</h3>
+            <p>• <strong>Zicht op hellingen:</strong> Vooruitkijken op de op- en afritten gaat voor laat remmen.</p>
+            <p>• <strong>Pitdiscipline:</strong> Stuur voorspelbaar in richting pits en let bij pit-uit op passerende karts.</p>
+            <p>• <strong>Grip & kerbs:</strong> Gebruik vlakke kerbs gecontroleerd; houd rekening met rubber en stof.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTIE 3: INHALEN IN STAPPEN (KARTLES)     -->
     <!-- ========================================== -->
     <section id="sec-inhalen" class="hidden space-y-8">
       <div class="border-b border-slate-800 pb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Racecraft & Tactiek (Kartles)</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Racecraft & Tactiek (KWM / Kartles)</span>
         <h2 class="text-3xl font-extrabold text-white mt-1">Inhalen in Stappen (1 t/m 6)</h2>
         <p class="text-slate-400 mt-1 max-w-2xl">
           In de kartles wordt dit onderdeel soms nog <em>Inhalen 5 stappen</em> genoemd, maar in de praktijk bestaat het uit <strong>6 concrete stappen</strong>: van vooruit plannen en een gat laten vallen tot overspeed, de inhaalactie en controleren.
@@ -254,7 +328,7 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SECTIE 3: DE IDEALE LIJN (INTERACTIEF)      -->
+    <!-- SECTIE 4: DE IDEALE LIJN (INTERACTIEF)      -->
     <!-- ========================================== -->
     <section id="sec-lijn" class="hidden space-y-8">
       <div class="border-b border-slate-800 pb-6">
@@ -400,7 +474,7 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SECTIE 4: BEGINNERS TIPS                   -->
+    <!-- SECTIE 5: BEGINNERS TIPS                   -->
     <!-- ========================================== -->
     <section id="sec-beginners" class="hidden space-y-8">
       <div class="border-b border-slate-800 pb-6">
@@ -482,7 +556,7 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SECTIE 5: GEVORDERDEN TIPS                 -->
+    <!-- SECTIE 6: GEVORDERDEN TIPS                 -->
     <!-- ========================================== -->
     <section id="sec-gevorderden" class="hidden space-y-8">
       <div class="border-b border-slate-800 pb-6">
@@ -556,13 +630,13 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SECTIE 6: SITUATIES OP DE BAAN             -->
+    <!-- SECTIE 7: SITUATIES OP DE BAAN             -->
     <!-- ========================================== -->
     <section id="sec-situaties" class="hidden space-y-8">
       <div class="border-b border-slate-800 pb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Kijken, herkennen & reageren</span>
         <h2 class="text-3xl font-extrabold text-white mt-1">Situaties die je op de baan tegenkomt</h2>
-        <p class="text-slate-400 mt-1 max-w-2xl">Leer vooruitdenken. Herken wat er gebeurt en kies een veilige, voorspelbare reactie. Volg altijd de aanwijzingen van de marshal en de kartschool.</p>
+        <p class="text-slate-400 mt-1 max-w-2xl">Leer vooruitdenken. Herken wat er gebeurt en kies een veilige, voorspelbare reactie. Volg altijd de aanwijzingen van de marshal, KWM Racing en Van der Ende.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 card-hover">
@@ -612,7 +686,7 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SECTIE 7: TIPS & TRICKS                   -->
+    <!-- SECTIE 8: TIPS & TRICKS                   -->
     <!-- ========================================== -->
     <section id="sec-tips" class="hidden space-y-8">
       <div class="border-b border-slate-800 pb-6">
@@ -642,10 +716,23 @@
   <!-- Footer -->
   <footer class="border-t border-slate-800 bg-slate-950 py-6 mt-12">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>KartAcademy — Praktische gids voor op en naast de kartbaan</span>
-      <span>Tip: Volg altijd de instructies en huisregels van jouw kartles/baan.</span>
+      <span>KartAcademy · KWM Racing — Van der Ende Racing Inn (Poeldijk)</span>
+      <span>Tip: Volg altijd de instructies en huisregels van KWM en de baanmarshals.</span>
     </div>
   </footer>
+
+  <!-- ========================================== -->
+  <!-- MODAL: BAANLAYOUT ZOOM                     -->
+  <!-- ========================================== -->
+  <div id="track-lightbox" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="closeTrackLightbox()">
+    <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-2xl p-3 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-2 pb-2 border-b border-slate-800 mb-3">
+        <span class="text-sm font-bold text-white">Van der Ende Racing Inn — Baanlayout</span>
+        <button type="button" onclick="closeTrackLightbox()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+      <img src="vde-baan-layout.jpg" alt="Baanlayout Van der Ende Racing Inn vergroot" class="w-full max-h-[80vh] object-contain rounded-xl bg-slate-950" />
+    </div>
+  </div>
 
   <!-- ========================================== -->
   <!-- MODAL: VLAGGEN QUIZ                        -->
@@ -1053,6 +1140,59 @@
     }
 
     // ==========================================
+    // DATA: VAN DER ENDE ZONES
+    // ==========================================
+    const vdeZonesData = {
+      verdieping: {
+        title: 'Verdieping & Bruggen',
+        desc: 'De dubbele brug/verdieping verbindt beide helften van de baan en vraagt om rustige stuurhoeken bij het op- en afrijden.',
+        tip: 'Kijk al voor de brug waar de volgende bocht opent; voorkom laat remmen op de helling.'
+      },
+      pit: {
+        title: 'Pit In / Pits / Pit Uit',
+        desc: 'Houd rekening met de aangegeven Pit In-strook en blijf bij het verlaten van de pit alert op verkeer op het rechte stuk.',
+        tip: 'Bij een meatball of zwarte vlag altijd voorspelbaar naar de pit volgens de baaninstructie.'
+      },
+      start: {
+        title: 'Start / Finish & Podium',
+        desc: 'Belangrijk referentiepunt voor ronden, vlaggenposten en het rustig uitrijden na de zwart-wit geblokte vlag.',
+        tip: 'Houd bij een herstart of rollende start het tempo en de afstand strak aan.'
+      },
+      technisch: {
+        title: 'Technische S-secties',
+        desc: 'Aaneengesloten bochten met wisselende kerbs waar een goede exit uit de eerste bocht de lijn voor de volgende bepaalt.',
+        tip: 'Offer liever een fractie van bocht A op voor een veel snellere uitgang uit bocht B.'
+      }
+    };
+
+    function selectVdeZone(key) {
+      const item = vdeZonesData[key];
+      document.getElementById('vde-zone-detail').innerHTML = `
+        <h4 class="text-sm font-extrabold text-white">${item.title}</h4>
+        <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+        <p class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-lg p-2.5">
+          <strong>KWM-tip:</strong> ${item.tip}
+        </p>
+      `;
+
+      document.querySelectorAll('.vde-zone-btn').forEach(btn => {
+        btn.className = 'vde-zone-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white text-left transition';
+      });
+      const active = document.getElementById(`vde-btn-${key}`);
+      if (active) {
+        active.className = 'vde-zone-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-red-600 text-white text-left transition';
+      }
+    }
+
+    function openTrackLightbox() {
+      document.getElementById('track-lightbox').classList.remove('hidden');
+    }
+
+    function closeTrackLightbox() {
+      document.getElementById('track-lightbox').classList.add('hidden');
+    }
+
+    // ==========================================
     // DATA: IDEALE LIJN FASES
     // ==========================================
     const phasesData = {
@@ -1155,7 +1295,7 @@
     // TABS NAVIGATIE
     // ==========================================
     function switchTab(tabName) {
-      ['vlaggen', 'inhalen', 'lijn', 'beginners', 'gevorderden', 'situaties', 'tips'].forEach(t => {
+      ['vlaggen', 'baan', 'inhalen', 'lijn', 'beginners', 'gevorderden', 'situaties', 'tips'].forEach(t => {
         document.getElementById(`sec-${t}`).classList.add('hidden');
         const btn = document.getElementById(`tab-${t}`);
         btn.classList.remove('tab-active');
@@ -1507,6 +1647,7 @@
 
     // Initialisatie
     renderFlags('all');
+    selectVdeZone('verdieping');
     selectPhase(1);
 
     if ('serviceWorker' in navigator) {
