@@ -1,8 +1,11 @@
-const CACHE_NAME = 'kartacademy-v1';
+const CACHE_NAME = 'kartacademy-kwm-vde-v2';
 const ASSETS = [
   '/kart-academy/',
   '/kart-academy/index.html',
-  '/kart-academy/manifest.json'
+  '/kart-academy/manifest.json',
+  '/kart-academy/vde-baan-layout.jpg',
+  '/kart-academy/icon-192.png',
+  '/kart-academy/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -26,8 +29,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
         return response;
       })
       .catch(() => caches.match(event.request))
